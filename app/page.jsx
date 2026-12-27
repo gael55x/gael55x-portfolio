@@ -58,6 +58,7 @@ export default function Home() {
               <Image
                 src="/assets/japan/fuji.jpg"
                 alt="Snow-capped Mount Fuji above the rooftops of a small town"
+                loading="eager"
                 fill
                 quality={85}
                 sizes="(max-width: 800px) 180vw, 100vw"

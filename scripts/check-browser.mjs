@@ -194,6 +194,11 @@ try {
     };
   });
   await page.goto(baseURL, { waitUntil: 'networkidle' });
+  await page
+    .waitForFunction(() => document.querySelector('.fuji img').naturalWidth > 0, undefined, {
+      timeout: 5000,
+    })
+    .catch(() => assert.fail('Fuji loads before it starts to rise'));
   if (
     await page.evaluate(
       () =>
