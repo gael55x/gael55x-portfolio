@@ -65,20 +65,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <div className="intro container">
-          <p>
-            I’m a self-taught engineer from Cebu, and I’ve been shipping production software since I
-            was 17. I build the AI and security platform at{' '}
-            <a href="https://www.willed.com.au/">Willed</a>, which has more than 170,000 users, and
-            lead the team at BitWork Solutions.
-          </p>
-          <p>
-            I’ve published{' '}
-            <a href="https://www.npmjs.com/package/grape-context">two npm packages</a>, and my{' '}
-            <a href="https://github.com/gael55x">GitHub</a> shows 7,300+ contributions from the last
-            year.
-          </p>
-        </div>
         <SelectedWork />
         <figure className="lake">
           <Image
@@ -100,77 +86,57 @@ export default function Home() {
         </figure>
         <OpenSourceShowcase />
         <Writing />
-        <Section id="about" title="About">
-          <div className="about">
-            <div className="about-copy">
-              <p>
-                I was the youngest engineer hired at BitWork Solutions in the US, and now I lead the
-                team there.
-              </p>
-              <p>
-                I care about systems that hold up under scrutiny, like SIEM pipelines, sandboxed
-                code execution and agent tooling with published benchmarks. When something breaks
-                along the way, I write about it.
-              </p>
-              <ul className="credentials">
-                {credentials.map((item) => (
-                  <li key={item.label}>
-                    <a href={item.href} target="_blank" rel="noopener noreferrer">
-                      {item.label}
-                    </a>
-                    <span>{item.detail}</span>
-                  </li>
-                ))}
-              </ul>
-              <figure className="talk">
-                <Image
-                  src="/assets/speaker/gailleLecturing-web.jpg"
-                  alt="Gaille presenting LSTM architecture to an audience at AI/DATA MiniConf in Cebu"
-                  width={1600}
-                  height={1066}
-                  sizes="(max-width: 800px) calc(100vw - 40px), 640px"
-                />
-                <figcaption>Sharing the work at AI/DATA MiniConf, Cebu, 2025</figcaption>
-              </figure>
-            </div>
-            <div className="photo">
-              <Image
-                src="/assets/japan/maple.jpg"
-                alt="Gaille standing beneath a red maple"
-                width={720}
-                height={1280}
-                quality={85}
-                sizes="(max-width: 800px) calc(100vw - 40px), 520px"
-              />
-            </div>
-          </div>
+        <Section
+          id="about"
+          title="About"
+          photo={{
+            src: '/assets/speaker/gailleLecturing-web.jpg',
+            alt: 'Gaille presenting LSTM architecture to an audience at AI/DATA MiniConf in Cebu',
+          }}
+        >
+          <p>
+            I’m a self-taught engineer from Cebu, and I’ve been shipping production software since I
+            was 17. I was the youngest engineer hired at BitWork Solutions in the US, and now I lead
+            the team there.
+          </p>
+          <p>
+            I care about systems that hold up under scrutiny, like SIEM pipelines, sandboxed code
+            execution and agent tooling with published benchmarks. When something breaks along the
+            way, I write about it.
+          </p>
+          <p>
+            I’ve published{' '}
+            <a href="https://www.npmjs.com/package/grape-context">two npm packages</a>, and my{' '}
+            <a href="https://github.com/gael55x">GitHub</a> shows 7,300+ contributions from the last
+            year.
+          </p>
+          <ul className="credentials">
+            {credentials.map((item) => (
+              <li key={item.label}>
+                <a href={item.href} target="_blank" rel="noopener noreferrer">
+                  {item.label}
+                </a>
+                <span>{item.detail}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="quiet">The photo is from AI/DATA MiniConf in Cebu, 2025.</p>
         </Section>
-
-        <div className="dusk">
-          <div className="storefront">
-            <Image
-              src="/assets/japan/lawson.jpg"
-              alt="A Lawson convenience store lit up at dusk with Mount Fuji behind it"
-              fill
-              sizes="(max-width: 800px) 180vw, 100vw"
-            />
+        <section id="contact" className="contact" aria-labelledby="contact-title">
+          <Image
+            src="/assets/japan/lawson.jpg"
+            alt="A Lawson convenience store lit up at dusk with Mount Fuji behind it"
+            fill
+            sizes="(max-width: 800px) 280vw, 100vw"
+          />
+          <div className="sky">
+            <h2 id="contact-title">Email is fastest.</h2>
+            <a className="contact-email" href={emailHref}>
+              {email}
+            </a>
+            <p>I typically reply within one business day.</p>
           </div>
-          <section id="contact" className="contact" aria-labelledby="contact-title">
-            <Image
-              src="/assets/japan/storefront.jpg"
-              alt="Gaille outside the same Lawson store, with Mount Fuji rising over its roof"
-              fill
-              sizes="(max-width: 800px) 280vw, 100vw"
-            />
-            <div className="sky">
-              <h2 id="contact-title">Email is fastest.</h2>
-              <a className="contact-email" href={emailHref}>
-                {email}
-              </a>
-              <p>I typically reply within one business day.</p>
-            </div>
-          </section>
-        </div>
+        </section>
       </main>
       <footer className="site-footer">
         <div className="container">

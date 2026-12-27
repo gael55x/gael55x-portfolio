@@ -45,11 +45,13 @@ the authority for dynamically loaded scene behavior.
 ## Design and content
 
 The page follows one trip to Mount Fuji, from morning to dusk. The photographs in
-`public/assets/japan` are never retouched or tinted. The opening portrait hangs between two slim
-rods; no other photograph is framed. The recommendation and the contact details sit in the sky of
-their photographs, which grow with the text so words never reach the horizon. The palette comes from
-the photographs: snow, morning sky, coat charcoal, asphalt and evergreen. All text uses Source
-Serif 4 with optical sizes, self-hosted at build time through `next/font`.
+`public/assets/japan` are never retouched, tinted or framed. Every section has the same layout: a
+photograph on the left that holds still, and words on the right that start on one shared edge.
+On phones the photograph sits above the words. Mount Fuji, the lake and the last storefront fill
+the screen in between. The recommendation and the contact details sit in the sky of their
+photographs, which grow with the text so words never reach the horizon. The palette comes from the
+photographs: snow, coat charcoal, asphalt and evergreen. All text uses Source Serif 4 with optical
+sizes, self-hosted at build time through `next/font`.
 
 Copy is first person and plain. Numbers appear in sentences, and there are no statistic tiles,
 divider lines or technology tags. Longer project explanations use native disclosures. Current jobs
@@ -102,8 +104,8 @@ its unused theme/build configuration, Framer Motion, and obsolete media were rem
 Native CSS scroll timelines carry one photograph into the next.
 The opening eases between two real portraits, both leaning around the collar, so the head tilts;
 Mount Fuji then rises in the portrait's exact place and widens to the whole screen. The lake
-opens from the page margins to the edges, and one storefront slides over the other as the
-page scrolls. Disclosures expand over 400ms.
+opens from the page margins to the edges, and each section's photograph stays pinned beside its
+words. Disclosures expand over 400ms.
 Scroll entrances never hide text or trigger the badge WebGL study.
 Unsupported browsers retain native behavior; reduced motion disables these transitions.
 

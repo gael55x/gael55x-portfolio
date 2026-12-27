@@ -45,7 +45,7 @@ try {
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('h1').count(), 1);
     assert.equal(await page.locator('.employer > header').count(), 4);
-    assert.equal(await page.locator('.cases article').count(), 5);
+    assert.equal(await page.locator('.employer article').count(), 5);
     assert.equal(
       await page
         .locator('.employer h3')
@@ -84,7 +84,7 @@ try {
       'Primary CTAs should be in the first screen',
     );
     for (const [selector, skyline] of [
-      ['.lake', 0.41],
+      ['.lake', 0.42],
       ['.contact', 0.42],
     ])
       assert(
@@ -219,7 +219,7 @@ try {
         CSS.supports('selector(details::details-content)'),
     )
   ) {
-    const details = page.locator('.cases details').first();
+    const details = page.locator('.employer details').first();
     const closedHeight = await details.evaluate((element) => element.offsetHeight);
     assert.equal(
       await details.evaluate((el) =>
@@ -231,7 +231,7 @@ try {
     await details.locator('summary').click();
     // Chrome does not expose ::details-content transitions through getAnimations().
     await page.waitForFunction(() => {
-      const el = document.querySelector('.cases details');
+      const el = document.querySelector('.employer details');
       return (
         el.querySelector('p:last-child').getBoundingClientRect().bottom <=
         el.getBoundingClientRect().bottom
@@ -244,7 +244,7 @@ try {
     await page.screenshot({ path: `${output}/desktop-details-open.png` });
     await details.locator('summary').click();
     await page.waitForFunction(
-      (height) => Math.abs(document.querySelector('.cases details').offsetHeight - height) < 1,
+      (height) => Math.abs(document.querySelector('.employer details').offsetHeight - height) < 1,
       closedHeight,
     );
     assert(
@@ -338,14 +338,12 @@ try {
     const face = await page.locator('.portrait').boundingBox();
     assert(face.y >= 52 && face.y + face.height <= 900, 'The head tilts while fully in view');
     const centre = [face.x + face.width / 2, face.y + face.height / 2];
-    const rod = [face.x + 20, face.y - 3];
     assert(await shows('.portrait', centre), 'Fuji waits for the tilt');
     await through('.opening', 0.53);
     assert(await shows('.fuji', centre), 'Fuji takes the place of the portrait');
     assert(!(await shows('.fuji', headline)), 'The headline is still readable');
     await through('.opening', 0.95);
     assert(await shows('.fuji', headline), 'Fuji fills the screen');
-    assert(await shows('.fuji', rod), 'Fuji covers the scroll rods');
     await page.locator('.opening .button').focus();
     await page.keyboard.press('Tab');
     assert.equal(await style('.fuji', 'visibility'), 'hidden', 'Keyboard focus is never covered');
@@ -365,14 +363,16 @@ try {
     await page.locator('.lake').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
     await page.evaluate(() => new Promise(requestAnimationFrame));
     assert(await shows('.lake', [10, 700]), 'The lake opens to the edges');
-    await edgeAtMiddle('#contact');
-    assert.equal(
-      Math.round((await page.locator('.storefront').boundingBox()).y),
-      52,
-      'The first storefront stays still while the second slides over it',
-    );
-    assert(await shows('.storefront', [300, 300]), 'The first storefront still shows above');
-    assert(await shows('#contact', [300, 700]), 'The second storefront covers it');
+    for (const id of ['work', 'open-source', 'writing', 'about']) {
+      await page
+        .locator(`#${id}`)
+        .evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      assert.equal(
+        Math.round((await page.locator(`#${id} .side`).boundingBox()).y),
+        52,
+        `The ${id} photograph holds still beside its words`,
+      );
+    }
     await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
     await page.evaluate(() => new Promise(requestAnimationFrame));
     await page.screenshot({ path: `${output}/desktop-contact-motion.png` });
@@ -493,7 +493,7 @@ try {
   await reduced.goto(baseURL);
   assert.equal(
     await reduced
-      .locator('.cases article')
+      .locator('.employer article')
       .first()
       .evaluate((el) => getComputedStyle(el).animationName),
     'none',
@@ -501,13 +501,13 @@ try {
   );
   assert.equal(
     await reduced
-      .locator('.cases details')
+      .locator('.employer details')
       .first()
       .evaluate((el) => getComputedStyle(el, '::details-content').transitionDuration),
     '0s',
     'Reduced motion disables disclosure transitions',
   );
-  for (const selector of ['.site-header', '.portrait', '.fuji', '.lake', '.lake img', '.photo img'])
+  for (const selector of ['.site-header', '.portrait', '.fuji', '.lake', '.lake img', '.side img'])
     assert.equal(
       await reduced
         .locator(selector)

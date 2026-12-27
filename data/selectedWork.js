@@ -17,6 +17,7 @@ export const selectedWork = [
           'The risk of account takeover is lower, and the controls and evidence are aligned with SOC 2. The platform can stand up to enterprise and compliance scrutiny while delivery keeps its pace.',
         ],
         stack: ['Nuxt.js', 'Node.js', 'PostgreSQL', 'OAuth2/OIDC', 'CI/CD'],
+        link: { href: 'https://www.willed.com.au/', label: 'willed.com.au' },
       },
     ],
   },
