@@ -1,42 +1,32 @@
 import Section from '@/components/Section';
-import { Stack } from '@/components/SelectedWork';
 import ToolVideo from '@/components/ToolVideo';
 import { openSource, projects } from '@/data/projects';
 
 export default function OpenSourceShowcase() {
   return (
-    <Section
-      id="open-source"
-      title={'Infrastructure I\u00a0build in public'}
-      intro="Shipped tools with commits, releases, benchmarks, and packages you can inspect, not weekend demos."
-    >
+    <Section id="open-source" title="Open source">
       <div className="tools">
         {openSource.map((repo) => (
           <article className="tool" key={repo.id} aria-labelledby={`${repo.id}-title`}>
-            {repo.video ? (
+            {repo.video && (
               <ToolVideo
                 name={repo.name}
                 src={repo.video}
                 poster={repo.poster}
                 href={repo.launchVideo}
               />
-            ) : (
-              <p className="tool-stat">
-                <strong>{repo.stat.value}</strong>
-                <span>{repo.stat.label}</span>
-              </p>
             )}
-            <div className="tool-copy">
+            <div>
               <h3 id={`${repo.id}-title`}>{repo.name}</h3>
-              <h4>{repo.title}</h4>
-              <p>{repo.description}</p>
+              {repo.description.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
               {repo.benchmark && (
                 <details>
-                  <summary>Benchmark and tradeoffs</summary>
+                  <summary>How I measured it</summary>
                   <p>{repo.benchmark}</p>
                 </details>
               )}
-              <Stack items={repo.stack} />
               <div className="tool-links">
                 <a href={repo.github} aria-label={`${repo.name} source on GitHub`}>
                   Source
@@ -67,7 +57,7 @@ export default function OpenSourceShowcase() {
         ))}
       </div>
       <details id="projects" className="archive">
-        <summary>Range beyond the day job</summary>
+        <summary>Six smaller projects</summary>
         <ul>
           {projects.map((project) => {
             const Title = project.href ? 'a' : 'span';
@@ -77,7 +67,6 @@ export default function OpenSourceShowcase() {
                   {project.name}
                 </Title>
                 <p>{project.description}</p>
-                <p className="quiet">{project.type}</p>
               </li>
             );
           })}

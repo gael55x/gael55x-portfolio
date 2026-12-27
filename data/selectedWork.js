@@ -1,109 +1,94 @@
-/** Original portfolio messaging; employment and project evidence share one source. */
+/** Current jobs first. Outcomes are self-reported. */
 export const selectedWork = [
   {
     company: 'Willed',
-    location: 'Australia · Remote',
-    dates: 'Sep 2025 – Present',
     role: 'Software Engineer, AI & Security Platform',
+    dates: 'Sep 2025 – Present',
+    location: 'Remote, Australia',
     projects: [
       {
         id: 'willed',
-        title: 'Enterprise SIEM for a 170k+ user platform',
-        problem:
-          'A legal-tech platform serving 170,000+ users needed real detection visibility, SOC 2 readiness, and hardened authentication without slowing product delivery.',
-        action:
-          'Architected a custom enterprise SIEM with event-driven security pipelines, centralized alerting, and notification routing; built agentic security review and engineering workflows; enforced MFA and account lockout; led the Quasar-to-Nuxt.js frontend migration.',
+        title: 'Security monitoring for a platform with 170,000+ users',
         result:
-          'Detection visibility across the platform, SOC 2-aligned controls and evidence, reduced account-takeover risk, and ~30% better frontend performance.',
-        business:
-          'Security posture that stands up to enterprise and compliance scrutiny while product velocity holds.',
-        stack: ['Nuxt.js', 'Node.js', 'PostgreSQL', 'SIEM', 'OAuth2/OIDC', 'CI/CD'],
-      },
-    ],
-  },
-  {
-    company: 'Referrin Health',
-    location: 'United States · Remote · Contract',
-    dates: 'Nov 2025 – Aug 2026',
-    role: 'Contract Software Engineer, Platform & AI Product',
-    projects: [
-      {
-        id: 'referrin',
-        title: 'Healthcare referral platform to controlled beta',
-        problem:
-          'A healthcare referral SaaS had to move from development into controlled alpha/beta across a network of 5,000+ providers and case managers, with the rollout safety healthcare demands.',
-        action:
-          'Owned major platform engineering: stabilized referral, organization, provider, waitlist, and case-manager workflows; established staging/production environments, CI/CD, and E2E testing standards; built Smartforms AI modules for document handling and referral routing; hardened runtime secrets and encrypted configuration.',
-        result:
-          'Core workflows stable across the 5,000+ provider network, safer release cycles, and AI-assisted intake reducing manual referral processing.',
-        business:
-          'A product healthcare operators can adopt: compliant, predictable, and faster at moving patients through referrals.',
-        stack: ['React/Next.js', 'FastAPI', 'PostgreSQL', 'AWS', 'Docker', 'E2E testing'],
+          'I designed and built a custom SIEM, which gives the team detection across the whole platform. I also led the frontend’s move from Quasar to Nuxt.js, and it now performs about 30% better.',
+        story: [
+          'Willed is a legal-tech platform. It needed real detection, SOC 2 readiness and stronger sign-in without slowing product delivery.',
+          'The SIEM runs on event-driven security pipelines, with central alerting and notification routing. I also built agentic security review and engineering workflows, and enforced MFA and account lockout.',
+          'The risk of account takeover is lower, and the controls and evidence are aligned with SOC 2. The platform can stand up to enterprise and compliance scrutiny while delivery keeps its pace.',
+        ],
+        stack: ['Nuxt.js', 'Node.js', 'PostgreSQL', 'OAuth2/OIDC', 'CI/CD'],
       },
     ],
   },
   {
     company: 'BitWork Solutions',
-    location: 'United States · Remote',
-    dates: 'Aug 2023 – Present',
     role: 'Lead Software Engineer',
+    dates: 'Aug 2023 – Present',
+    location: 'Remote, United States',
     note: 'Promoted to lead in May 2025.',
     projects: [
       {
         id: 'badge-guru',
-        title: 'Badge Guru, a computer vision pipeline for manufacturing',
-        problem:
-          'Manual emblem processing capped manufacturing throughput: every badge design took about 10 minutes of hand work before it could go to production.',
-        action:
-          'Built the computer vision R&D behind scanner automation: an OpenCV rendering pipeline with ArUco marker detection, glare reduction, and vectorization that turns a physical scan into production-ready assets.',
+        title: 'Badge Guru',
         result:
-          'Emblem processing cut from 10 minutes to 30 seconds (~20x). Automated, repeatable, and no longer the bottleneck on the line.',
-        business: 'More units through the manufacturing line per shift without adding headcount.',
+          'Getting a badge design ready for production took about 10 minutes of hand work. The computer vision pipeline I built does it in 30 seconds.',
+        story: [
+          'It starts with a scan of the physical badge. An OpenCV pipeline finds the ArUco markers, reduces the glare and traces the design into production-ready vector art.',
+          'Emblem processing used to hold back the whole manufacturing line. It is now about 20 times faster, automated and repeatable, so more units go through each shift without adding headcount.',
+          'I’ve worked on it since May 2025.',
+        ],
         stack: ['Python', 'OpenCV', 'ArUco', 'FastAPI', 'AWS'],
-        dates: 'May 2025 – Present',
       },
       {
         id: '8balldesigner',
-        title: '8BallDesigner.com, ecommerce serving thousands of customers',
-        problem:
-          'The store needed ecommerce reliable enough for a customer base in the thousands. Checkout, shipping, and auth could not be weak links.',
-        action:
-          'Led engineering delivery across a lean frontend, backend, mobile, and DevOps team: architected Stripe/GoShippo ecommerce workflows, reworked auth with NextAuth + OAuth2/OIDC, and introduced blue-green deployments with rollback.',
+        title: '8BallDesigner',
         result:
-          'Thousands of customers served with dependable checkout and shipment operations on a stabilized platform.',
-        business:
-          'An ecommerce store the business scales revenue on, with deploys that no longer risk downtime.',
+          'An online store with thousands of customers. I lead the small team behind its checkout, shipping, sign-in and releases.',
+        story: [
+          'For a store this size, checkout, shipping and sign-in can’t be weak links. I designed the Stripe and GoShippo workflows and reworked sign-in with NextAuth, OAuth2 and OIDC.',
+          'I also brought in blue-green deployments with rollback, so a release no longer risks downtime. The team covers frontend, backend, mobile and DevOps, and I’ve led it since May 2025.',
+        ],
         stack: ['React/Next.js', 'React Native', 'Stripe', 'PostgreSQL', 'AWS'],
-        link: {
-          href: 'https://8balldesigner.com',
-          label: '8balldesigner.com',
-        },
-        dates: 'May 2025 – Present',
+        link: { href: 'https://8balldesigner.com', label: '8balldesigner.com' },
+      },
+    ],
+  },
+  {
+    company: 'Referrin Health',
+    role: 'Contract Software Engineer, Platform & AI Product',
+    dates: 'Nov 2025 – Aug 2026',
+    location: 'Remote, United States',
+    projects: [
+      {
+        id: 'referrin',
+        title: 'Healthcare referrals',
+        result:
+          'I owned major parts of the platform as it went from development into a controlled beta, across a network of 5,000+ providers and case managers.',
+        story: [
+          'I stabilized the referral, organization, provider, waitlist and case-manager workflows. I also set up staging and production environments, CI/CD and end-to-end testing standards.',
+          'The Smartforms AI modules I built handle documents and route referrals, so less of the intake is done by hand. I hardened the runtime secrets and encrypted configuration too.',
+          'Releases became safer, and healthcare operators got a product that is compliant, predictable and faster at moving patients through referrals.',
+        ],
+        stack: ['React/Next.js', 'FastAPI', 'PostgreSQL', 'AWS', 'Docker'],
       },
     ],
   },
   {
     company: 'Brandinghaven / Superfast3D',
-    location: 'United Kingdom · Remote · Independent client engagement',
-    dates: '2025',
     role: 'Project Lead, 3D Rendering & Automation',
+    dates: '2025',
+    location: 'Independent client, United Kingdom',
     projects: [
       {
         id: 'superfast3d',
-        title: 'Superfast3D, automated 3D logo rendering',
-        problem:
-          'A 3D logo-rendering product needed a dependable path from a flat logo to a finished 3D render while keeping compute costs sustainable.',
-        action:
-          'Led the team and delivery of the logo-rendering project with Blender scripting, and directed the move toward browser-based previews and a Next.js standard rendering flow, with Blender retained for premium exports.',
+        title: 'Flat logos into 3D',
         result:
-          'Delivered the 3D logo-rendering project and saved the client $1,000 USD per month in compute costs.',
-        business:
-          'A delivered rendering product with $1,000 USD less in recurring monthly compute spend.',
-        stack: ['Blender', 'Python', 'Next.js', '3D rendering'],
-        link: {
-          href: 'https://www.superfast3d.com/',
-          label: 'superfast3d.com',
-        },
+          'I led a project that turns a flat logo into a finished 3D render, and saved the client $1,000 USD per month in compute costs.',
+        story: [
+          'The renders run on Blender scripts. I directed the move toward previews in the browser and a standard Next.js rendering flow, and kept Blender for premium exports.',
+        ],
+        stack: ['Blender', 'Python', 'Next.js'],
+        link: { href: 'https://www.superfast3d.com/', label: 'superfast3d.com' },
       },
     ],
   },

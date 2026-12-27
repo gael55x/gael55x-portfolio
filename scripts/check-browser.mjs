@@ -83,6 +83,18 @@ try {
         .evaluate((el) => el.getBoundingClientRect().bottom < innerHeight),
       'Primary CTAs should be in the first screen',
     );
+    for (const [selector, skyline] of [
+      ['.lake', 0.41],
+      ['.contact', 0.42],
+    ])
+      assert(
+        await page.locator(selector).evaluate((el, skyline) => {
+          const photo = el.querySelector('img').getBoundingClientRect();
+          const text = el.querySelector('.sky > :last-child').getBoundingClientRect();
+          return text.bottom < photo.top + Math.max(photo.height, photo.width * 0.75) * skyline;
+        }, skyline),
+        `${name}: words in ${selector} stay in the sky`,
+      );
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Skip to content');
     await page.keyboard.press('Enter');
@@ -130,6 +142,7 @@ try {
       await page.keyboard.press('Enter');
       assert.equal(await details.getAttribute('open'), '', 'Disclosure opens from keyboard');
     }
+    await page.evaluate(() => scrollTo(0, 0));
     const axe = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
       .analyze();
@@ -220,7 +233,8 @@ try {
     await page.waitForFunction(() => {
       const el = document.querySelector('.cases details');
       return (
-        el.querySelector('dl').getBoundingClientRect().bottom <= el.getBoundingClientRect().bottom
+        el.querySelector('p:last-child').getBoundingClientRect().bottom <=
+        el.getBoundingClientRect().bottom
       );
     });
     assert(
@@ -266,37 +280,6 @@ try {
     await archive.locator('summary').press('Enter');
   }
   if (await page.evaluate(() => CSS.supports('animation-timeline: scroll()'))) {
-    const entry = page.locator('.cases article').first();
-    const entryTop = await entry.evaluate(
-      (el) =>
-        el.getBoundingClientRect().top +
-        scrollY -
-        new DOMMatrix(getComputedStyle(el).transform).m42,
-    );
-    await page.evaluate(
-      (top) => scrollTo({ top: top - innerHeight + 60, behavior: 'instant' }),
-      entryTop,
-    );
-    await page.evaluate(
-      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
-    );
-    assert(
-      await entry.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42 > 0.5),
-      'Work entry entrance remains visible beyond the bottom edge',
-    );
-    await page.evaluate(
-      (top) => scrollTo({ top: top - innerHeight * 0.55, behavior: 'instant' }),
-      entryTop,
-    );
-    await page.evaluate(
-      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
-    );
-    assert(
-      await entry.evaluate(
-        (el) => Math.abs(new DOMMatrix(getComputedStyle(el).transform).m42) < 0.1,
-      ),
-      'Work entry settles before the reading position',
-    );
     const studyTop = await page
       .locator('.pipeline')
       .evaluate((el) => el.getBoundingClientRect().top + scrollY);
@@ -367,29 +350,29 @@ try {
     await page.keyboard.press('Tab');
     assert.equal(await style('.fuji', 'visibility'), 'hidden', 'Keyboard focus is never covered');
     await page.evaluate(() => document.activeElement.blur());
-    await through('.lake', 0.1);
-    assert(await shows('.quote', [300, 450]), 'The recommendation can be read');
-    await through('.lake', 0.9);
-    assert(await shows('.lake-photo', [300, 450]), 'The lake takes over');
-    const edgeAtMiddle = (selector, edge) =>
-      page
+    const edgeAtMiddle = async (selector) => {
+      await page
         .locator(selector)
-        .evaluate(
-          (el, edge) =>
-            scrollBy({ top: el.getBoundingClientRect()[edge] - 450, behavior: 'instant' }),
-          edge,
+        .evaluate((el) =>
+          scrollBy({ top: el.getBoundingClientRect().top - 450, behavior: 'instant' }),
         );
-    const summitTop = async () => Math.round((await page.locator('.summit').boundingBox()).y);
-    await edgeAtMiddle('#open-source', 'bottom');
-    assert.equal(await summitTop(), 0, 'The summit stays still while open source lifts off it');
-    assert(await shows('.summit', [700, 600]), 'The summit shows beneath open source');
-    await edgeAtMiddle('#writing', 'top');
-    assert.equal(await summitTop(), 0, 'The summit stays still while Writing covers it');
-    assert(await shows('#writing', [700, 600]), 'Writing covers the summit');
-    await through('.dusk', 0.05);
-    assert(await shows('.dusk-view > :first-child', [300, 450]), 'The first storefront shows');
-    await through('.dusk', 0.95);
-    assert(await shows('.dusk-view > :last-child', [300, 450]), 'The second storefront covers it');
+      await page.evaluate(
+        () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+      );
+    };
+    await edgeAtMiddle('.lake');
+    assert(!(await shows('.lake', [10, 700])), 'The lake starts inside the page margins');
+    await page.locator('.lake').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    assert(await shows('.lake', [10, 700]), 'The lake opens to the edges');
+    await edgeAtMiddle('#contact');
+    assert.equal(
+      Math.round((await page.locator('.storefront').boundingBox()).y),
+      52,
+      'The first storefront stays still while the second slides over it',
+    );
+    assert(await shows('.storefront', [300, 300]), 'The first storefront still shows above');
+    assert(await shows('#contact', [300, 700]), 'The second storefront covers it');
     await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
     await page.evaluate(() => new Promise(requestAnimationFrame));
     await page.screenshot({ path: `${output}/desktop-contact-motion.png` });
@@ -524,14 +507,7 @@ try {
     '0s',
     'Reduced motion disables disclosure transitions',
   );
-  for (const selector of [
-    '.site-header',
-    '.portrait',
-    '.fuji',
-    '.lake-photo',
-    '.dusk-view > :last-child',
-    '.photo img',
-  ])
+  for (const selector of ['.site-header', '.portrait', '.fuji', '.lake', '.lake img', '.photo img'])
     assert.equal(
       await reduced
         .locator(selector)

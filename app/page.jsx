@@ -3,7 +3,6 @@ import Section from '@/components/Section';
 import SelectedWork from '@/components/SelectedWork';
 import OpenSourceShowcase from '@/components/OpenSourceShowcase';
 import Writing from '@/components/Writing';
-import ProofBand from '@/components/ProofBand';
 import Socials from '@/components/Socials';
 import { email, emailHref, credentials, resumeHref } from '@/data/resume';
 
@@ -66,66 +65,60 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <ProofBand />
+        <div className="intro container">
+          <p>
+            I’m a self-taught engineer from Cebu, and I’ve been shipping production software since I
+            was 17. I build the AI and security platform at{' '}
+            <a href="https://www.willed.com.au/">Willed</a>, which has more than 170,000 users, and
+            lead the team at BitWork Solutions.
+          </p>
+          <p>
+            I’ve published{' '}
+            <a href="https://www.npmjs.com/package/grape-context">two npm packages</a>, and my{' '}
+            <a href="https://github.com/gael55x">GitHub</a> shows 7,300+ contributions from the last
+            year.
+          </p>
+        </div>
         <SelectedWork />
-        <div className="lake">
-          <div className="lake-view">
-            <figure className="quote">
-              <blockquote>
-                “Gaille quickly stood out as a brilliant full-stack developer. He is incredibly
-                smart, hardworking, and dedicated, often going the extra mile to deliver
-                high-quality work. He communicates openly, collaborates effectively, and uplifts
-                those around him.”
-              </blockquote>
-              <figcaption>
-                Sheldon Arthur Sagrado
-                <span>Full-stack Developer, Bitwork Solutions</span>
-              </figcaption>
-            </figure>
-            <div className="lake-photo">
-              <Image
-                src="/assets/japan/lake.jpg"
-                alt="Pedal boats moored on a still lake below sunlit hills"
-                fill
-                sizes="(max-width: 800px) 180vw, 100vw"
-              />
-            </div>
+        <figure className="lake">
+          <Image
+            src="/assets/japan/lake.jpg"
+            alt="Pedal boats moored on a still lake below sunlit hills"
+            fill
+            sizes="(max-width: 800px) 280vw, 100vw"
+          />
+          <div className="sky">
+            <blockquote>
+              “Gaille quickly stood out as a brilliant full-stack developer. He is incredibly smart,
+              hardworking, and dedicated, often going the extra mile to deliver high-quality work.
+              He communicates openly, collaborates effectively, and uplifts those around him.”
+            </blockquote>
+            <figcaption>
+              Sheldon Arthur Sagrado, full-stack developer at BitWork Solutions
+            </figcaption>
           </div>
-        </div>
-        <div className="lift">
-          <OpenSourceShowcase />
-          <div className="summit">
-            <Image
-              src="/assets/japan/summit.jpg"
-              alt="Wind lifting snow from the summit of Mount Fuji"
-              fill
-              sizes="(max-width: 800px) 180vw, 100vw"
-            />
-          </div>
-          <Writing />
-        </div>
+        </figure>
+        <OpenSourceShowcase />
+        <Writing />
         <Section id="about" title="About">
           <div className="about">
             <div className="about-copy">
-              <p className="about-lead">
-                Self-taught engineer from Cebu, shipping production software since I was 17.
+              <p>
+                I was the youngest engineer hired at BitWork Solutions in the US, and now I lead the
+                team there.
               </p>
               <p>
-                I was the youngest engineer hired at BitWork Solutions in the US and now lead the
-                team. I also build the AI and security platform at Willed in Australia.
-              </p>
-              <p>
-                I care about systems that hold up under scrutiny: SIEM pipelines, sandboxed code
-                execution, agent tooling with published benchmarks. I write about what breaks along
-                the way.
+                I care about systems that hold up under scrutiny, like SIEM pipelines, sandboxed
+                code execution and agent tooling with published benchmarks. When something breaks
+                along the way, I write about it.
               </p>
               <ul className="credentials">
                 {credentials.map((item) => (
                   <li key={item.label}>
                     <a href={item.href} target="_blank" rel="noopener noreferrer">
-                      <strong>{item.label}</strong>
-                      <span>{item.detail}</span>
+                      {item.label}
                     </a>
+                    <span>{item.detail}</span>
                   </li>
                 ))}
               </ul>
@@ -153,35 +146,31 @@ export default function Home() {
           </div>
         </Section>
 
-        <section id="contact" className="contact" aria-labelledby="contact-title">
-          <div className="container contact-copy">
-            <h2 id="contact-title">Email is fastest.</h2>
-            <a className="contact-email" href={emailHref}>
-              {email}
-            </a>
-            <p>I typically reply within one business day.</p>
+        <div className="dusk">
+          <div className="storefront">
+            <Image
+              src="/assets/japan/lawson.jpg"
+              alt="A Lawson convenience store lit up at dusk with Mount Fuji behind it"
+              fill
+              sizes="(max-width: 800px) 180vw, 100vw"
+            />
           </div>
-          <div className="dusk">
-            <div className="dusk-view">
-              <div>
-                <Image
-                  src="/assets/japan/lawson.jpg"
-                  alt="A Lawson convenience store lit up at dusk with Mount Fuji behind it"
-                  fill
-                  sizes="(max-width: 800px) 180vw, 100vw"
-                />
-              </div>
-              <div>
-                <Image
-                  src="/assets/japan/storefront.jpg"
-                  alt="Gaille outside the same Lawson store, with Mount Fuji rising over its roof"
-                  fill
-                  sizes="(max-width: 800px) 180vw, 100vw"
-                />
-              </div>
+          <section id="contact" className="contact" aria-labelledby="contact-title">
+            <Image
+              src="/assets/japan/storefront.jpg"
+              alt="Gaille outside the same Lawson store, with Mount Fuji rising over its roof"
+              fill
+              sizes="(max-width: 800px) 280vw, 100vw"
+            />
+            <div className="sky">
+              <h2 id="contact-title">Email is fastest.</h2>
+              <a className="contact-email" href={emailHref}>
+                {email}
+              </a>
+              <p>I typically reply within one business day.</p>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </main>
       <footer className="site-footer">
         <div className="container">

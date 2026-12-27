@@ -1,11 +1,8 @@
-export default function Section({ id, title, intro, children }) {
+export default function Section({ id, title, children }) {
   return (
     <section id={id} className="section" aria-labelledby={`${id}-title`}>
       <div className="container">
-        <header className="section-heading">
-          <h2 id={`${id}-title`}>{title}</h2>
-          {intro && <p>{intro}</p>}
-        </header>
+        <h2 id={`${id}-title`}>{title}</h2>
         {children}
       </div>
     </section>

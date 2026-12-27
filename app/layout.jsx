@@ -3,7 +3,12 @@ import { Analytics } from '@vercel/analytics/react';
 import Header from '@/components/Header';
 import './globals.css';
 
-const serif = Source_Serif_4({ subsets: ['latin'], variable: '--font-serif', display: 'swap' });
+const serif = Source_Serif_4({
+  subsets: ['latin'],
+  axes: ['opsz'],
+  variable: '--font-serif',
+  display: 'swap',
+});
 const title = 'Gaille Amolong, AI Platform & Security Engineer';
 const description =
   'I ship production AI and security systems and publish the proof. Software engineer at BitWork Solutions and Willed. I also make open-source developer tools.';
