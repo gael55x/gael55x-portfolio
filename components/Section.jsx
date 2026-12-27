@@ -4,11 +4,9 @@ export default function Section({ id, title, intro, children }) {
       <div className="container">
         <header className="section-heading">
           <h2 id={`${id}-title`}>{title}</h2>
+          {intro && <p>{intro}</p>}
         </header>
-        <div className="section-body">
-          {intro && <p className="section-intro">{intro}</p>}
-          {children}
-        </div>
+        {children}
       </div>
     </section>
   );

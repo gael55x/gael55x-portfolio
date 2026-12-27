@@ -310,32 +310,81 @@ try {
       0,
       'Scrolling alone must not start the badge study',
     );
-    const headerColour = () =>
-      page.locator('.site-header').evaluate((el) => getComputedStyle(el).backgroundColor);
-    const light = await headerColour();
-    await page.locator('.tools').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
-    await page.evaluate(() => new Promise(requestAnimationFrame));
-    assert.notEqual(await headerColour(), light, 'Header takes the colour of a dark section');
-    const handscroll = page.locator('.emaki-track');
-    await page.locator('.emaki').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
-    const handscrollPose = await handscroll.evaluate((el) => getComputedStyle(el).transform);
-    await page.evaluate(() => scrollBy({ top: 500, behavior: 'instant' }));
-    await page.evaluate(() => new Promise(requestAnimationFrame));
-    assert.notEqual(
-      await handscroll.evaluate((el) => getComputedStyle(el).transform),
-      handscrollPose,
-      'The handscroll travels sideways as the page scrolls',
-    );
-    const doorway = () =>
+    // How far through a pinned scene the page is scrolled, from 0 to 1.
+    const through = async (selector, progress) => {
+      await page.locator(selector).evaluate((el, progress) => {
+        const { top, height } = el.getBoundingClientRect();
+        scrollTo({ top: top + scrollY + (height - innerHeight) * progress, behavior: 'instant' });
+      }, progress);
+      await page.evaluate(
+        () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+      );
+    };
+    const style = (selector, property) =>
+      page.locator(selector).evaluate((el, property) => getComputedStyle(el)[property], property);
+    const shows = (selector, [x, y]) =>
       page
-        .locator('.door')
-        .first()
-        .evaluate((el) => el.getBoundingClientRect().right);
-    await page.locator('.fusuma').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
-    const closed = await doorway();
-    await page.evaluate(() => scrollBy({ top: innerHeight, behavior: 'instant' }));
-    await page.evaluate(() => new Promise(requestAnimationFrame));
-    assert((await doorway()) < closed / 2, 'The sliding doors open with the scroll');
+        .locator(selector)
+        .evaluate((el, [x, y]) => el.contains(document.elementFromPoint(x, y)), [x, y]);
+    const headline = [900, 450];
+    await through('.opening', 0);
+    await page.locator('.next-frame').evaluate((el) =>
+      Promise.all(
+        el
+          .getAnimations()
+          .filter((motion) => motion instanceof CSSTransition)
+          .map((motion) => motion.finished),
+      ),
+    );
+    assert.equal(await style('.next-frame', 'opacity'), '0', 'The portrait first faces the camera');
+    const tilt = page.locator('.next-frame').evaluate(
+      (el) =>
+        new Promise((resolve) => {
+          el.addEventListener('transitionend', ({ elapsedTime }) => resolve(elapsedTime));
+          setTimeout(() => resolve(0), 5000);
+        }),
+    );
+    await through('.opening', 0.16);
+    assert((await tilt) >= 0.5, 'One portrait eases into the other');
+    assert.equal(await style('.next-frame', 'opacity'), '1', 'Scrolling on tilts the head');
+    const face = await page.locator('.portrait').boundingBox();
+    assert(face.y >= 52 && face.y + face.height <= 900, 'The head tilts while fully in view');
+    const centre = [face.x + face.width / 2, face.y + face.height / 2];
+    const rod = [face.x + 20, face.y - 3];
+    assert(await shows('.portrait', centre), 'Fuji waits for the tilt');
+    await through('.opening', 0.53);
+    assert(await shows('.fuji', centre), 'Fuji takes the place of the portrait');
+    assert(!(await shows('.fuji', headline)), 'The headline is still readable');
+    await through('.opening', 0.95);
+    assert(await shows('.fuji', headline), 'Fuji fills the screen');
+    assert(await shows('.fuji', rod), 'Fuji covers the scroll rods');
+    await page.locator('.opening .button').focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await style('.fuji', 'visibility'), 'hidden', 'Keyboard focus is never covered');
+    await page.evaluate(() => document.activeElement.blur());
+    await through('.lake', 0.1);
+    assert(await shows('.quote', [300, 450]), 'The recommendation can be read');
+    await through('.lake', 0.9);
+    assert(await shows('.lake-photo', [300, 450]), 'The lake takes over');
+    const edgeAtMiddle = (selector, edge) =>
+      page
+        .locator(selector)
+        .evaluate(
+          (el, edge) =>
+            scrollBy({ top: el.getBoundingClientRect()[edge] - 450, behavior: 'instant' }),
+          edge,
+        );
+    const summitTop = async () => Math.round((await page.locator('.summit').boundingBox()).y);
+    await edgeAtMiddle('#open-source', 'bottom');
+    assert.equal(await summitTop(), 0, 'The summit stays still while open source lifts off it');
+    assert(await shows('.summit', [700, 600]), 'The summit shows beneath open source');
+    await edgeAtMiddle('#writing', 'top');
+    assert.equal(await summitTop(), 0, 'The summit stays still while Writing covers it');
+    assert(await shows('#writing', [700, 600]), 'Writing covers the summit');
+    await through('.dusk', 0.05);
+    assert(await shows('.dusk-view > :first-child', [300, 450]), 'The first storefront shows');
+    await through('.dusk', 0.95);
+    assert(await shows('.dusk-view > :last-child', [300, 450]), 'The second storefront covers it');
     await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
     await page.evaluate(() => new Promise(requestAnimationFrame));
     await page.screenshot({ path: `${output}/desktop-contact-motion.png` });
@@ -470,7 +519,14 @@ try {
     '0s',
     'Reduced motion disables disclosure transitions',
   );
-  for (const selector of ['.site-header', '.byobu', '.mount', '.emaki-track', '.fusuma-view img'])
+  for (const selector of [
+    '.site-header',
+    '.portrait',
+    '.fuji',
+    '.lake-photo',
+    '.dusk-view > :last-child',
+    '.photo img',
+  ])
     assert.equal(
       await reduced
         .locator(selector)

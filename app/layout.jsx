@@ -1,12 +1,14 @@
+import { Source_Serif_4 } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import Header from '@/components/Header';
 import './globals.css';
 
+const serif = Source_Serif_4({ subsets: ['latin'], variable: '--font-serif', display: 'swap' });
 const title = 'Gaille Amolong, AI Platform & Security Engineer';
 const description =
-  'I ship production AI and security systems and publish the proof. Selected engineering work at Willed, BitWork Solutions, and Referrin Health, plus open-source developer tools.';
+  'I ship production AI and security systems and publish the proof. Software engineer at BitWork Solutions and Willed. I also make open-source developer tools.';
 
-export const viewport = { themeColor: '#f4f0e7' };
+export const viewport = { themeColor: '#f7f9fa' };
 export const metadata = {
   metadataBase: new URL('https://gailleamolong.vercel.app'),
   title: { default: title, template: '%s | Gaille Amolong' },
@@ -26,7 +28,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={serif.variable}>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

@@ -157,6 +157,7 @@ export default function BadgeStudy() {
             {phrase}
           </span>
         ))}
+        <p>Conceptual illustration, not a production scan.</p>
       </figcaption>
     </figure>
   );

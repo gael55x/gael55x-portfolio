@@ -1,6 +1,4 @@
 import Image from 'next/image';
-import FoldingScreen from '@/components/FoldingScreen';
-import HangingScroll from '@/components/HangingScroll';
 import Section from '@/components/Section';
 import SelectedWork from '@/components/SelectedWork';
 import OpenSourceShowcase from '@/components/OpenSourceShowcase';
@@ -9,81 +7,102 @@ import ProofBand from '@/components/ProofBand';
 import Socials from '@/components/Socials';
 import { email, emailHref, credentials, resumeHref } from '@/data/resume';
 
+const portrait = {
+  width: 683,
+  height: 1280,
+  quality: 90,
+  priority: true,
+  sizes: '(max-width: 640px) calc(100vw - 40px), 460px',
+};
+
 export default function Home() {
   return (
     <>
       <main id="main">
-        <section id="home" className="hero" aria-labelledby="hero-title">
-          <div className="container">
-            <p>Gaille Amolong, software engineer in Cebu. Remote, UTC+8.</p>
-            <h1 id="hero-title">
-              I ship production AI and security systems and publish the proof.
-            </h1>
-            <div className="hero-actions">
-              <a className="button" href={emailHref}>
-                Email me
-              </a>
-              <a className="text-link" href={resumeHref} target="_blank" rel="noopener noreferrer">
-                Download résumé
-              </a>
-            </div>
-          </div>
-          <FoldingScreen
-            name="fuji"
-            alt="Snow-capped Mount Fuji above the rooftops of a small town"
-            priority
-          />
-        </section>
-        <div className="intro container">
-          <HangingScroll
-            name="crossing"
-            alt="Gaille Amolong in a grey wool coat at a railway crossing, with Mount Fuji behind"
-          />
-          <ProofBand />
-        </div>
-        <SelectedWork />
-        <div className="emaki">
-          <div className="emaki-view">
-            <div className="emaki-track">
-              <figure className="quote">
-                <blockquote>
-                  “Gaille quickly stood out as a brilliant full-stack developer. He is incredibly
-                  smart, hardworking, and dedicated, often going the extra mile to deliver
-                  high-quality work. He communicates openly, collaborates effectively, and uplifts
-                  those around him.”
-                </blockquote>
-                <figcaption>
-                  Sheldon Arthur Sagrado
-                  <span>Full-stack Developer, Bitwork Solutions</span>
-                </figcaption>
-              </figure>
-              <div className="emaki-photo">
+        <section id="home" className="opening" aria-labelledby="hero-title">
+          <div className="stage">
+            <div className="portrait">
+              <div className="poses">
                 <Image
-                  src="/assets/japan/lake.jpg"
-                  alt="Pedal boats moored on a still lake below sunlit hills"
-                  fill
-                  sizes="100vw"
+                  src="/assets/japan/portrait.jpg"
+                  alt="Gaille Amolong in a grey wool coat at a railway crossing, with Mount Fuji behind"
+                  {...portrait}
+                />
+                <Image
+                  className="next-frame"
+                  src="/assets/japan/portrait-tilt.jpg"
+                  alt=""
+                  {...portrait}
                 />
               </div>
             </div>
-          </div>
-        </div>
-        <div className="night">
-          <OpenSourceShowcase />
-          <div className="fusuma">
-            <div className="fusuma-view">
+            <div className="opening-copy">
+              <h1 id="hero-title">
+                I ship production AI and security systems and publish the proof.
+              </h1>
+              <div className="hero-actions">
+                <a className="button" href={emailHref}>
+                  Email me
+                </a>
+                <a
+                  className="text-link"
+                  href={resumeHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Download résumé
+                </a>
+              </div>
+            </div>
+            <div className="fuji">
               <Image
-                src="/assets/japan/summit.jpg"
-                alt="Wind lifting snow from the summit of Mount Fuji"
+                src="/assets/japan/fuji.jpg"
+                alt="Snow-capped Mount Fuji above the rooftops of a small town"
                 fill
-                sizes="100vw"
+                quality={85}
+                sizes="(max-width: 800px) 180vw, 100vw"
               />
-              <div className="door" />
-              <div className="door" />
+            </div>
+          </div>
+        </section>
+        <ProofBand />
+        <SelectedWork />
+        <div className="lake">
+          <div className="lake-view">
+            <figure className="quote">
+              <blockquote>
+                “Gaille quickly stood out as a brilliant full-stack developer. He is incredibly
+                smart, hardworking, and dedicated, often going the extra mile to deliver
+                high-quality work. He communicates openly, collaborates effectively, and uplifts
+                those around him.”
+              </blockquote>
+              <figcaption>
+                Sheldon Arthur Sagrado
+                <span>Full-stack Developer, Bitwork Solutions</span>
+              </figcaption>
+            </figure>
+            <div className="lake-photo">
+              <Image
+                src="/assets/japan/lake.jpg"
+                alt="Pedal boats moored on a still lake below sunlit hills"
+                fill
+                sizes="(max-width: 800px) 180vw, 100vw"
+              />
             </div>
           </div>
         </div>
-        <Writing />
+        <div className="lift">
+          <OpenSourceShowcase />
+          <div className="summit">
+            <Image
+              src="/assets/japan/summit.jpg"
+              alt="Wind lifting snow from the summit of Mount Fuji"
+              fill
+              sizes="(max-width: 800px) 180vw, 100vw"
+            />
+          </div>
+          <Writing />
+        </div>
         <Section id="about" title="About">
           <div className="about">
             <div className="about-copy">
@@ -91,9 +110,8 @@ export default function Home() {
                 Self-taught engineer from Cebu, shipping production software since I was 17.
               </p>
               <p>
-                I was the youngest engineer hired at BitWork Solutions and later led the team. My
-                work spans two continents: security platform engineering for Willed in Australia and
-                healthcare platform work for Referrin Health in the US.
+                I was the youngest engineer hired at BitWork Solutions in the US and now lead the
+                team. I also build the AI and security platform at Willed in Australia.
               </p>
               <p>
                 I care about systems that hold up under scrutiny: SIEM pipelines, sandboxed code
@@ -121,7 +139,16 @@ export default function Home() {
                 <figcaption>Sharing the work at AI/DATA MiniConf, Cebu, 2025</figcaption>
               </figure>
             </div>
-            <HangingScroll name="maple" alt="Gaille standing beneath a red maple" />
+            <div className="photo">
+              <Image
+                src="/assets/japan/maple.jpg"
+                alt="Gaille standing beneath a red maple"
+                width={720}
+                height={1280}
+                quality={85}
+                sizes="(max-width: 800px) calc(100vw - 40px), 520px"
+              />
+            </div>
           </div>
         </Section>
 
@@ -133,11 +160,26 @@ export default function Home() {
             </a>
             <p>I typically reply within one business day.</p>
           </div>
-          <FoldingScreen
-            name="lawson"
-            alt="A Lawson convenience store lit up at dusk with Mount Fuji behind it"
-            className="closing"
-          />
+          <div className="dusk">
+            <div className="dusk-view">
+              <div>
+                <Image
+                  src="/assets/japan/lawson.jpg"
+                  alt="A Lawson convenience store lit up at dusk with Mount Fuji behind it"
+                  fill
+                  sizes="(max-width: 800px) 180vw, 100vw"
+                />
+              </div>
+              <div>
+                <Image
+                  src="/assets/japan/storefront.jpg"
+                  alt="Gaille outside the same Lawson store, with Mount Fuji rising over its roof"
+                  fill
+                  sizes="(max-width: 800px) 180vw, 100vw"
+                />
+              </div>
+            </div>
+          </div>
         </section>
       </main>
       <footer className="site-footer">
