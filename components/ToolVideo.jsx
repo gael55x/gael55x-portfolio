@@ -17,7 +17,7 @@ export default function ToolVideo({ name, src, poster, href }) {
   }
 
   return (
-    <div className="tool-sculpture tool-video" data-playing={playing || undefined}>
+    <div className="tool-video" data-playing={playing || undefined}>
       <noscript>
         <style>{`.tool-video-play { display: none; }`}</style>
       </noscript>

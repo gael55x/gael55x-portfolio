@@ -1,6 +1,5 @@
 import Section from '@/components/Section';
-import SpatialSurface from '@/components/SpatialSurface';
-import ToolSculpture from '@/components/ToolSculpture';
+import { Stack } from '@/components/SelectedWork';
 import ToolVideo from '@/components/ToolVideo';
 import { openSource, projects } from '@/data/projects';
 
@@ -8,18 +7,12 @@ export default function OpenSourceShowcase() {
   return (
     <Section
       id="open-source"
-      title="Infrastructure I build in public"
+      title={'Infrastructure I\u00a0build in public'}
       intro="Shipped tools with commits, releases, benchmarks, and packages you can inspect, not weekend demos."
-      className="tools-section"
     >
-      <div className="tools-grid">
+      <div className="tools">
         {openSource.map((repo) => (
-          <SpatialSurface
-            as="article"
-            className="tool"
-            key={repo.id}
-            aria-labelledby={`${repo.id}-title`}
-          >
+          <article className="tool" key={repo.id} aria-labelledby={`${repo.id}-title`}>
             {repo.video ? (
               <ToolVideo
                 name={repo.name}
@@ -28,21 +21,22 @@ export default function OpenSourceShowcase() {
                 href={repo.launchVideo}
               />
             ) : (
-              <ToolSculpture kind={repo.id} />
+              <p className="tool-stat">
+                <strong>{repo.stat.value}</strong>
+                <span>{repo.stat.label}</span>
+              </p>
             )}
             <div className="tool-copy">
-              <p className="eyebrow">{repo.category}</p>
               <h3 id={`${repo.id}-title`}>{repo.name}</h3>
               <h4>{repo.title}</h4>
               <p>{repo.description}</p>
-
               {repo.benchmark && (
-                <details className="benchmark-notes">
-                  <summary>Benchmark & tradeoffs</summary>
+                <details>
+                  <summary>Benchmark and tradeoffs</summary>
                   <p>{repo.benchmark}</p>
                 </details>
               )}
-              <p className="stack">{repo.stack}</p>
+              <Stack items={repo.stack} />
               <div className="tool-links">
                 <a href={repo.github} aria-label={`${repo.name} source on GitHub`}>
                   Source
@@ -69,25 +63,21 @@ export default function OpenSourceShowcase() {
                 )}
               </div>
             </div>
-          </SpatialSurface>
+          </article>
         ))}
       </div>
-      <details id="projects" className="project-archive">
-        <summary>
-          Range beyond the day job{' '}
-          <span className="archive-count">{String(projects.length).padStart(2, '0')} projects</span>
-          <span className="disclosure-mark" aria-hidden="true" />
-        </summary>
+      <details id="projects" className="archive">
+        <summary>Range beyond the day job</summary>
         <ul>
           {projects.map((project) => {
-            const Title = project.href ? 'a' : 'div';
+            const Title = project.href ? 'a' : 'span';
             return (
               <li key={project.name}>
-                <Title className="project-title" href={project.href}>
-                  <strong>{project.name}</strong>
-                  <span className="eyebrow">{project.type}</span>
+                <Title className="archive-title" href={project.href}>
+                  {project.name}
                 </Title>
                 <p>{project.description}</p>
+                <p className="quiet">{project.type}</p>
               </li>
             );
           })}

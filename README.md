@@ -26,13 +26,12 @@ npm start
 # In another terminal:
 npx playwright install chromium
 npm run test:browser
-npm run test:space
 ```
 
 To use installed Chrome: `BROWSER_CHANNEL=chrome npm run test:browser`.
 `BASE_URL` changes the test origin; `ARTIFACT_DIR` changes the output directory
 (default `/tmp/portfolio-browser-check`). Tests expect a production build.
-They cover nine widths, actual heading fonts, overflow, native disclosures,
+They cover nine widths, overflow, native disclosures,
 keyboard navigation, disclosure transitions, axe accessibility checks, reduced motion, hover/touch/keyboard
 3D, resource release, WebGL failure, no-JS content, metadata, résumé and 404 routing.
 A focused Node scene check controls frame timestamps to reproduce continuous-input
@@ -45,22 +44,24 @@ the authority for dynamically loaded scene behavior.
 
 ## Design and content
 
-This galaxy redesign keeps the original wording, with large Inter typography,
-near-black space, a real Three.js spiral galaxy, a floating portrait cutout, and
-constellation links to the work. Open employment layouts and individual engineering
-illustrations lead into a pearl-colored open-source section with layered 3D sculptures.
+The page follows one trip to Mount Fuji. The photographs in `public/assets/japan` are
+never retouched; they are mounted the way Japanese pictures are. `FoldingScreen` spreads
+one photograph over six leaves, `HangingScroll` holds the portraits, the recommendation
+is a handscroll, and sliding doors open on the summit. Section titles run down the page.
+The palette is washi paper, sumi ink, indigo and one vermilion accent. Headings use the
+Mincho face on the visitor's device, with a serif fallback; no font files are shipped.
+
 Longer project explanations use native disclosures. Five case studies follow the original hero order and lead into
 public tools, a compact project archive, writing and About. Employment dates, locations,
 and progression are grouped with the projects in `data/selectedWork.js`; each employer
 appears once. The existing `#experience` bookmark leads to this combined history.
 
-Essential content is server rendered. The portrait's depth uses CSS with no global
-pointer listeners; hover tilt is disabled on touch and under reduced motion.
+Essential content is server rendered.
 Vercel Analytics is included only in Vercel builds. Responsive images are optimized
 by Next. The share card is static; robots and sitemap use the verified live domain.
 
-Professional outcomes are self-reported. Original activity figures are explicitly
-dated July 2026. Public benchmark claims link to their methodology and retain the
+Professional outcomes are self-reported. The GitHub figure was read from the public
+profile on 27 December 2026. Public benchmark claims link to their methodology and retain the
 measurement date, fixture scope, and tradeoffs. Keep that context when updating copy.
 Contact/résumé paths live in `data/resume.js`; section order and labels live in
 `data/sections.js`. Changing the primary domain requires
@@ -78,16 +79,6 @@ Reduced motion keeps the poster on hover and shows a fixed endpoint on deliberat
 activation. Scrolling alone never loads WebGL, including on touch. Leaving the
 viewport, hiding the tab, changing the motion preference, or losing the context
 releases resources. No persistent idle render loop or external model downloads.
-
-`components/SpaceHero.jsx` loads the procedural Three.js galaxy only while the
-hero is visible and reduced motion is off. Pointer and scroll input produce
-finite easing sequences, then GPU rendering stops. Stars scatter from the pointer
-and settle back on exit. `components/SpaceBackdrop.jsx` provides the same bounded
-repulsion for decorative stars throughout the page. It releases resources outside
-the viewport or when the tab is hidden. `components/SpatialSurface.jsx` adds
-bounded mouse perspective to work, tools, and writing, with static touch and
-reduced-motion behavior. See [the space redesign notes](docs/design/outer-space.md)
-for the generated asset prompt, content preservation, and Superfast3D sources.
 
 `lib/badgeScene.js` owns the stateful GPU lifecycle and finite choreography.
 A capped 1.5 DPR and one 1024px shadow map provide contact and depth. The scene uses
@@ -107,11 +98,10 @@ version is overridden to a patched range and verified by a clean install.
 All styling and the small native-element reset live in `app/globals.css`. Tailwind,
 its unused theme/build configuration, Framer Motion, and obsolete media were removed.
 
-Native CSS scroll timelines give each major section a heading/content entrance,
-a reading-progress line, and bounded depth in the hero
-and speaking photograph. The portrait tilts on hover; tool sculpture layers separate on hover. The badge also enters
-with a small perspective change on fine-pointer devices. Native disclosures expand and collapse over 240ms; buttons
-have slight hover and press feedback. Scroll entrances never hide text or trigger the badge WebGL study.
+Native CSS scroll timelines flatten the folding screen, unroll the hanging scrolls, move
+the handscroll from right to left, open the doors and tint the header over the indigo
+section. On phones the handscroll is stacked instead. Disclosures expand over 400ms.
+Scroll entrances never hide text or trigger the badge WebGL study.
 Unsupported browsers retain native behavior; reduced motion disables these transitions.
 
 ## Review evidence
@@ -119,7 +109,6 @@ Unsupported browsers retain native behavior; reduced motion disables these trans
 - [Audit and direction](docs/design/audit.md)
 - [Original redesign validation](docs/design/validation.md)
 - [Fable 3D and motion revision](docs/design/motion-revision.md)
-- [Outer-space redesign](docs/design/outer-space.md)
 
 The original redesign was merged as PR #10. Keep this motion revision cohesive
 and target `main`. Do not merge automatically. A hosting integration

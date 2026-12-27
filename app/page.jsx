@@ -1,114 +1,91 @@
 import Image from 'next/image';
-import Section, { SectionLabel } from '@/components/Section';
+import FoldingScreen from '@/components/FoldingScreen';
+import HangingScroll from '@/components/HangingScroll';
+import Section from '@/components/Section';
 import SelectedWork from '@/components/SelectedWork';
 import OpenSourceShowcase from '@/components/OpenSourceShowcase';
 import Writing from '@/components/Writing';
 import ProofBand from '@/components/ProofBand';
 import Socials from '@/components/Socials';
-import SpaceHero from '@/components/SpaceHero';
 import { email, emailHref, credentials, resumeHref } from '@/data/resume';
 
 export default function Home() {
   return (
     <>
       <main id="main">
-        <SpaceHero>
-          <div className="hero-backdrop" aria-hidden="true">
-            <Image
-              src="/assets/space/galaxy.webp"
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              quality={85}
-            />
-          </div>
-          <div className="hero container">
-            <div className="hero-copy">
-              <p className="eyebrow hero-kicker">Gaille Amolong · Software engineer · Cebu, PH</p>
-              <h1 id="hero-title">
-                I ship production AI and security systems and <em>publish the proof</em>.
-              </h1>
-              <div className="hero-actions">
-                <a className="button" href={resumeHref} target="_blank" rel="noopener noreferrer">
-                  Download résumé
-                </a>
-                <div className="hero-secondary-actions">
-                  <a className="text-link" href={emailHref}>
-                    Email me
-                  </a>
-                  <a className="text-link" href="#work">
-                    Selected work
-                  </a>
-                </div>
-              </div>
-              <div className="hero-context">
-                <Socials />
-                <span>Remote · UTC+8</span>
-              </div>
-            </div>
-            <div className="hero-universe">
-              <svg
-                className="constellation-paths"
-                viewBox="0 0 500 550"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path d="M165 40 C105 115 150 180 250 220 S470 140 420 190" />
-                <path d="M250 220 C335 310 235 430 95 385 M250 220 C200 370 420 350 360 500" />
-                <circle cx="165" cy="40" r="4" />
-                <circle cx="420" cy="190" r="4" />
-                <circle cx="95" cy="385" r="4" />
-                <circle cx="360" cy="500" r="4" />
-              </svg>
-              <figure className="hero-portrait">
-                <div className="portrait-frame">
-                  <Image
-                    src="/assets/space/portrait-cutout.webp"
-                    alt="Gaille Amolong outdoors in Cebu"
-                    fill
-                    priority
-                    sizes="(max-width: 600px) 220px, (max-width: 960px) 280px, 340px"
-                  />
-                </div>
-              </figure>
-              <ul className="hero-proof">
-                <li>
-                  <a href="#willed">SIEM for 170k+ users at Willed</a>
-                </li>
-                <li>
-                  <a href="#referrin">5,000+ provider health platform at Referrin</a>
-                </li>
-                <li>
-                  <a href="#badge-guru">20× CV pipeline speedup at BitWork</a>
-                </li>
-                <li>
-                  <a href="#open-source">agent devtools on npm</a>
-                </li>
-              </ul>
+        <section id="home" className="hero" aria-labelledby="hero-title">
+          <div className="container">
+            <p>Gaille Amolong, software engineer in Cebu. Remote, UTC+8.</p>
+            <h1 id="hero-title">
+              I ship production AI and security systems and publish the proof.
+            </h1>
+            <div className="hero-actions">
+              <a className="button" href={emailHref}>
+                Email me
+              </a>
+              <a className="text-link" href={resumeHref} target="_blank" rel="noopener noreferrer">
+                Download résumé
+              </a>
             </div>
           </div>
-        </SpaceHero>
-
-        <ProofBand />
+          <FoldingScreen
+            name="fuji"
+            alt="Snow-capped Mount Fuji above the rooftops of a small town"
+            priority
+          />
+        </section>
+        <div className="intro container">
+          <HangingScroll
+            name="crossing"
+            alt="Gaille Amolong in a grey wool coat at a railway crossing, with Mount Fuji behind"
+          />
+          <ProofBand />
+        </div>
         <SelectedWork />
-        <OpenSourceShowcase />
-
-        <Writing />
-
-        <Section id="about" title="About" className="about-section">
-          <div className="about-grid">
-            <figure className="speaking-photo">
-              <div>
+        <div className="emaki">
+          <div className="emaki-view">
+            <div className="emaki-track">
+              <figure className="quote">
+                <blockquote>
+                  “Gaille quickly stood out as a brilliant full-stack developer. He is incredibly
+                  smart, hardworking, and dedicated, often going the extra mile to deliver
+                  high-quality work. He communicates openly, collaborates effectively, and uplifts
+                  those around him.”
+                </blockquote>
+                <figcaption>
+                  Sheldon Arthur Sagrado
+                  <span>Full-stack Developer, Bitwork Solutions</span>
+                </figcaption>
+              </figure>
+              <div className="emaki-photo">
                 <Image
-                  src="/assets/speaker/gailleLecturing-web.jpg"
-                  alt="Gaille presenting LSTM architecture to an audience at AI/DATA MiniConf in Cebu"
+                  src="/assets/japan/lake.jpg"
+                  alt="Pedal boats moored on a still lake below sunlit hills"
                   fill
-                  sizes="(max-width: 600px) calc(100vw - 40px), 480px"
+                  sizes="100vw"
                 />
               </div>
-              <figcaption>Sharing the work / AI/DATA MiniConf, Cebu · 2025</figcaption>
-            </figure>
+            </div>
+          </div>
+        </div>
+        <div className="night">
+          <OpenSourceShowcase />
+          <div className="fusuma">
+            <div className="fusuma-view">
+              <Image
+                src="/assets/japan/summit.jpg"
+                alt="Wind lifting snow from the summit of Mount Fuji"
+                fill
+                sizes="100vw"
+              />
+              <div className="door" />
+              <div className="door" />
+            </div>
+          </div>
+        </div>
+        <Writing />
+        <Section id="about" title="About">
+          <div className="about">
             <div className="about-copy">
               <p className="about-lead">
                 Self-taught engineer from Cebu, shipping production software since I was 17.
@@ -133,54 +110,64 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <figure className="talk">
+                <Image
+                  src="/assets/speaker/gailleLecturing-web.jpg"
+                  alt="Gaille presenting LSTM architecture to an audience at AI/DATA MiniConf in Cebu"
+                  width={1600}
+                  height={1066}
+                  sizes="(max-width: 800px) calc(100vw - 40px), 640px"
+                />
+                <figcaption>Sharing the work at AI/DATA MiniConf, Cebu, 2025</figcaption>
+              </figure>
             </div>
+            <HangingScroll name="maple" alt="Gaille standing beneath a red maple" />
           </div>
         </Section>
 
-        <section id="contact" className="contact-section" aria-labelledby="contact-title">
-          <div className="container">
-            <SectionLabel id="contact" />
-            <div className="contact-heading">
-              <h2 id="contact-title">Email is fastest.</h2>
-              <a className="contact-email" href={emailHref}>
-                {email}
-              </a>
-              <p>I typically reply within one business day.</p>
-            </div>
-            <figure className="registration-badge">
-              <a
-                href="/assets/bir/bir-registration-seal-badge.png"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  src="/assets/bir/bir-registration-seal-badge.png"
-                  alt="Official BIR Registration Seal Badge with verification QR code and RSN 083RC20250000004138, full size"
-                  width={1504}
-                  height={510}
-                  unoptimized
-                />
-              </a>
-              <figcaption>
-                BIR-registered freelance professional / Registration Seal Badge
-              </figcaption>
-            </figure>
+        <section id="contact" className="contact" aria-labelledby="contact-title">
+          <div className="container contact-copy">
+            <h2 id="contact-title">Email is fastest.</h2>
+            <a className="contact-email" href={emailHref}>
+              {email}
+            </a>
+            <p>I typically reply within one business day.</p>
           </div>
+          <FoldingScreen
+            name="lawson"
+            alt="A Lawson convenience store lit up at dusk with Mount Fuji behind it"
+            className="closing"
+          />
         </section>
       </main>
       <footer className="site-footer">
         <div className="container">
-          <p>
-            © {new Date().getFullYear()} Gaille Amolong <span aria-hidden="true">/</span> Designed
-            and built in Cebu
-          </p>
-          <a className="text-link" href={resumeHref} target="_blank" rel="noopener noreferrer">
-            Get my résumé
-          </a>
-          <Socials />
-          <a href="#home" className="back-top">
-            Back to top
-          </a>
+          <figure>
+            <a
+              href="/assets/bir/bir-registration-seal-badge.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Image
+                src="/assets/bir/bir-registration-seal-badge.png"
+                alt="Official BIR Registration Seal Badge with verification QR code and RSN 083RC20250000004138, full size"
+                width={1504}
+                height={510}
+                unoptimized
+              />
+            </a>
+            <figcaption>BIR-registered freelance professional</figcaption>
+          </figure>
+          <div>
+            <a className="text-link" href={resumeHref} target="_blank" rel="noopener noreferrer">
+              Full experience and education
+            </a>
+            <Socials />
+            <a className="text-link" href="#home">
+              Back to top
+            </a>
+            <p>© {new Date().getFullYear()} Gaille Amolong. Designed and built in Cebu.</p>
+          </div>
         </div>
       </footer>
     </>

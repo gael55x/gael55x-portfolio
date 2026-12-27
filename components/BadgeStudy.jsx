@@ -102,7 +102,7 @@ export default function BadgeStudy() {
   }, [active, leave]);
 
   return (
-    <>
+    <figure className="pipeline">
       <noscript>
         <style>{`.study-trigger, .study-touch-cue { display: none; }`}</style>
       </noscript>
@@ -112,7 +112,7 @@ export default function BadgeStudy() {
             src={badgePoster}
             alt="Conceptual relief emblem on a scan bed between four marker tags"
             fill
-            sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 960px) calc(100vw - 238px), 720px"
+            sizes="(max-width: 800px) calc(100vw - 40px), 720px"
           />
           <button
             type="button"
@@ -152,15 +152,12 @@ export default function BadgeStudy() {
         </p>
       </div>
       <figcaption>
-        <h5 className="study-title">
-          {phrases.map((phrase, i) => (
-            <span key={phrase} data-dim={stage >= 0 && stage !== i ? 'true' : undefined}>
-              {phrase}
-            </span>
-          ))}
-        </h5>
-        <p className="pipeline-caption">Conceptual illustration, not a production scan.</p>
+        {phrases.map((phrase, i) => (
+          <span key={phrase} data-dim={stage >= 0 && stage !== i ? 'true' : undefined}>
+            {phrase}
+          </span>
+        ))}
       </figcaption>
-    </>
+    </figure>
   );
 }

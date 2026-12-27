@@ -16,15 +16,11 @@ const manifest = JSON.parse(await readFile('.next/react-loadable-manifest.json',
 const sceneFiles = Object.entries(manifest)
   .filter(([key]) => key.includes('badgeScene'))
   .flatMap(([, value]) => value.files);
-const spaceFiles = Object.entries(manifest)
-  .filter(([key]) => key.includes('spaceScene'))
-  .flatMap(([, value]) => value.files);
-const badgeEntryFile = sceneFiles.find((file) => !spaceFiles.includes(file));
+const badgeEntryFile = sceneFiles[0];
 assert(sceneFiles.length > 0, 'The optional 3D scene must be split into its own chunk');
-assert(badgeEntryFile, 'The badge study must retain an independent lazy entry');
 
 try {
-  for (const [name, width, height] of [
+  const viewports = [
     ['desktop', 1440, 1000],
     ['laptop', 1280, 800],
     ['tablet', 768, 1024],
@@ -34,7 +30,8 @@ try {
     ['small-tablet', 601, 900],
     ['breakpoint', 961, 900],
     ['wide', 1920, 1080],
-  ]) {
+  ];
+  const checkViewport = async ([name, width, height]) => {
     const page = await (
       await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })
     ).newPage();
@@ -47,18 +44,18 @@ try {
     await page.goto(baseURL, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('h1').count(), 1);
-    assert.equal(await page.locator('.employer-heading').count(), 4);
-    assert.equal(await page.locator('.case-study').count(), 5);
+    assert.equal(await page.locator('.employer > header').count(), 4);
+    assert.equal(await page.locator('.cases article').count(), 5);
     assert.equal(
       await page
-        .locator('.employer-heading h3')
+        .locator('.employer h3')
         .allTextContents()
         .then((names) => names.filter((name) => name === 'BitWork Solutions').length),
       1,
       'Employment is shown once per company',
     );
     assert.match(
-      await page.locator('.employer-group').filter({ hasText: 'BitWork Solutions' }).innerText(),
+      await page.locator('.employer').filter({ hasText: 'BitWork Solutions' }).innerText(),
       /Aug 2023.*Present[\s\S]*Promoted to lead in May 2025/,
     );
     assert.match(await page.locator('#superfast3d').innerText(), /\$1,000 USD per month/);
@@ -70,11 +67,6 @@ try {
       await page.locator('#experience #work').count(),
       1,
       'Existing experience bookmarks still reach employment history',
-    );
-    assert.match(
-      await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily),
-      /Inter/,
-      'The redesigned display heading renders in Inter',
     );
     assert.equal(
       await page.locator('#hero-title').innerText(),
@@ -96,7 +88,7 @@ try {
     await page.keyboard.press('Enter');
     await page
       .getByRole('navigation', { name: 'Main navigation' })
-      .getByRole('link', { name: 'work', exact: true })
+      .getByRole('link', { name: 'Work', exact: true })
       .click();
     await page.mouse.move(0, 0);
     // Next's hash navigation completes after the link click resolves.
@@ -185,7 +177,9 @@ try {
       accessibilityViolations: axe.violations.length,
     });
     await page.context().close();
-  }
+  };
+  for (let i = 0; i < viewports.length; i += 3)
+    await Promise.all(viewports.slice(i, i + 3).map(checkViewport));
 
   const page = await (
     await browser.newContext({ viewport: { width: 1280, height: 900 } })
@@ -207,20 +201,19 @@ try {
         CSS.supports('selector(details::details-content)'),
     )
   ) {
-    const details = page.locator('.case-notes').first();
-    // Layout height excludes the visual projection of the new 3D work panels.
+    const details = page.locator('.cases details').first();
     const closedHeight = await details.evaluate((element) => element.offsetHeight);
     assert.equal(
       await details.evaluate((el) =>
         getComputedStyle(el, '::details-content').transitionDuration.split(',')[0].trim(),
       ),
-      '0.24s',
+      '0.4s',
       'Normal motion enables the disclosure transition',
     );
     await details.locator('summary').click();
     // Chrome does not expose ::details-content transitions through getAnimations().
     await page.waitForFunction(() => {
-      const el = document.querySelector('.case-notes');
+      const el = document.querySelector('.cases details');
       return (
         el.querySelector('dl').getBoundingClientRect().bottom <= el.getBoundingClientRect().bottom
       );
@@ -232,18 +225,18 @@ try {
     await page.screenshot({ path: `${output}/desktop-details-open.png` });
     await details.locator('summary').click();
     await page.waitForFunction(
-      (height) => Math.abs(document.querySelector('.case-notes').offsetHeight - height) < 1,
+      (height) => Math.abs(document.querySelector('.cases details').offsetHeight - height) < 1,
       closedHeight,
     );
     assert(
       Math.abs((await details.evaluate((element) => element.offsetHeight)) - closedHeight) < 1,
       'Disclosure closes without leftover space',
     );
-    const archive = page.locator('.project-archive');
+    const archive = page.locator('.archive');
     await archive.locator('summary').focus();
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => {
-      const el = document.querySelector('.project-archive');
+      const el = document.querySelector('.archive');
       return (
         el.querySelector('ul').getBoundingClientRect().bottom <= el.getBoundingClientRect().bottom
       );
@@ -268,8 +261,8 @@ try {
     await archive.locator('summary').press('Enter');
   }
   if (await page.evaluate(() => CSS.supports('animation-timeline: scroll()'))) {
-    const heading = page.locator('.section-heading').first();
-    const headingTop = await heading.evaluate(
+    const entry = page.locator('.cases article').first();
+    const entryTop = await entry.evaluate(
       (el) =>
         el.getBoundingClientRect().top +
         scrollY -
@@ -277,33 +270,30 @@ try {
     );
     await page.evaluate(
       (top) => scrollTo({ top: top - innerHeight + 60, behavior: 'instant' }),
-      headingTop,
+      entryTop,
     );
     await page.evaluate(
       () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
     );
     assert(
-      await heading.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42 > 0.5),
-      'Heading entrance remains visible beyond the bottom edge',
+      await entry.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42 > 0.5),
+      'Work entry entrance remains visible beyond the bottom edge',
     );
     await page.evaluate(
       (top) => scrollTo({ top: top - innerHeight * 0.55, behavior: 'instant' }),
-      headingTop,
+      entryTop,
     );
     await page.evaluate(
       () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
     );
     assert(
-      await heading.evaluate(
+      await entry.evaluate(
         (el) => Math.abs(new DOMMatrix(getComputedStyle(el).transform).m42) < 0.1,
       ),
-      'Heading settles before the reading position',
+      'Work entry settles before the reading position',
     );
-    const startProgress = await page
-      .locator('.site-header')
-      .evaluate((el) => getComputedStyle(el, '::after').transform);
     const studyTop = await page
-      .locator('.badge-study')
+      .locator('.pipeline')
       .evaluate((el) => el.getBoundingClientRect().top + scrollY);
     const stageBounds = await page.locator('.study-stage').boundingBox();
     // The second scroll puts the stage under this stationary pointer.
@@ -313,54 +303,43 @@ try {
       studyTop,
     );
     await page.evaluate(() => new Promise(requestAnimationFrame));
-    const entryTransform = await page
-      .locator('.badge-study')
-      .evaluate((el) => getComputedStyle(el).transform);
     await page.evaluate((top) => scrollTo({ top: top - 150, behavior: 'instant' }), studyTop);
     await page.evaluate(() => new Promise(requestAnimationFrame));
-    assert.notEqual(
-      await page.locator('.badge-study').evaluate((el) => getComputedStyle(el).transform),
-      entryTransform,
-      'Badge entrance responds to scrolling',
-    );
-    assert.notEqual(
-      await page
-        .locator('.site-header')
-        .evaluate((el) => getComputedStyle(el, '::after').transform),
-      startProgress,
-      'Reading line tracks page progress',
-    );
     assert.equal(
       await page.locator('.study-stage canvas').count(),
       0,
       'Scrolling alone must not start the badge study',
     );
-    const photo = page.locator('.speaking-photo img');
-    await photo.scrollIntoViewIfNeeded();
-    const photoPose = await photo.evaluate((el) => getComputedStyle(el).transform);
-    await page.evaluate(() => scrollBy({ top: 160, behavior: 'instant' }));
+    const headerColour = () =>
+      page.locator('.site-header').evaluate((el) => getComputedStyle(el).backgroundColor);
+    const light = await headerColour();
+    await page.locator('.tools').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    assert.notEqual(await headerColour(), light, 'Header takes the colour of a dark section');
+    const handscroll = page.locator('.emaki-track');
+    await page.locator('.emaki').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+    const handscrollPose = await handscroll.evaluate((el) => getComputedStyle(el).transform);
+    await page.evaluate(() => scrollBy({ top: 500, behavior: 'instant' }));
     await page.evaluate(() => new Promise(requestAnimationFrame));
     assert.notEqual(
-      await photo.evaluate((el) => getComputedStyle(el).transform),
-      photoPose,
-      'Speaking photograph has bounded scroll depth',
+      await handscroll.evaluate((el) => getComputedStyle(el).transform),
+      handscrollPose,
+      'The handscroll travels sideways as the page scrolls',
     );
+    const doorway = () =>
+      page
+        .locator('.door')
+        .first()
+        .evaluate((el) => el.getBoundingClientRect().right);
+    await page.locator('.fusuma').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+    const closed = await doorway();
+    await page.evaluate(() => scrollBy({ top: innerHeight, behavior: 'instant' }));
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    assert((await doorway()) < closed / 2, 'The sliding doors open with the scroll');
     await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
-    await page.waitForFunction(() => {
-      const animations = document
-        .querySelector('.contact-heading')
-        .getAnimations({ subtree: true });
-      return (
-        animations.length >= 2 &&
-        animations.every((animation) => animation.effect.getComputedTiming().progress === 1)
-      );
-    });
+    await page.evaluate(() => new Promise(requestAnimationFrame));
     await page.screenshot({ path: `${output}/desktop-contact-motion.png` });
   }
-  await page.locator('.hero-portrait').hover();
-  await page.waitForFunction(
-    () => getComputedStyle(document.querySelector('.portrait-frame')).transform !== 'none',
-  );
   let releaseScene;
   const sceneGate = new Promise((resolve) => {
     releaseScene = resolve;
@@ -385,10 +364,9 @@ try {
   const canvas = page.locator('.study-stage canvas');
   const firstScan = await canvas.screenshot();
   await page.waitForTimeout(2900);
-  assert.equal(
-    await page.locator('.study-stage img').evaluate((el) => getComputedStyle(el).opacity),
-    '0',
-    'The poster must not remain behind the transparent moving canvas',
+  // The poster must not remain behind the transparent moving canvas.
+  await page.waitForFunction(
+    () => getComputedStyle(document.querySelector('.study-stage img')).opacity === '0',
   );
   assert.notDeepEqual(
     await canvas.screenshot(),
@@ -478,7 +456,7 @@ try {
   await reduced.goto(baseURL);
   assert.equal(
     await reduced
-      .locator('.section-heading')
+      .locator('.cases article')
       .first()
       .evaluate((el) => getComputedStyle(el).animationName),
     'none',
@@ -486,37 +464,21 @@ try {
   );
   assert.equal(
     await reduced
-      .locator('.case-notes')
+      .locator('.cases details')
       .first()
       .evaluate((el) => getComputedStyle(el, '::details-content').transitionDuration),
     '0s',
     'Reduced motion disables disclosure transitions',
   );
-  assert.equal(
-    await reduced.locator('.badge-study').evaluate((el) => getComputedStyle(el).animationName),
-    'none',
-    'Reduced motion keeps the badge entrance static',
-  );
-  assert.equal(
-    await reduced
-      .locator('.site-header')
-      .evaluate((el) => getComputedStyle(el, '::after').animationName),
-    'none',
-    'Reduced motion disables the reading animation',
-  );
-  await reduced.locator('.hero-portrait').hover();
-  assert.equal(
-    await reduced
-      .locator('.speaking-photo img')
-      .evaluate((el) => getComputedStyle(el).animationName),
-    'none',
-    'Reduced motion disables photograph depth',
-  );
-  assert.equal(
-    await reduced.locator('.portrait-frame').evaluate((el) => getComputedStyle(el).transform),
-    'none',
-    'Reduced motion keeps portrait static',
-  );
+  for (const selector of ['.site-header', '.byobu', '.mount', '.emaki-track', '.fusuma-view img'])
+    assert.equal(
+      await reduced
+        .locator(selector)
+        .first()
+        .evaluate((el) => getComputedStyle(el).animationName),
+      'none',
+      `Reduced motion keeps ${selector} static`,
+    );
   const reducedTrigger = reduced.getByRole('button', {
     name: 'Play the badge study: physical scan, detected geometry, production asset',
   });
@@ -541,7 +503,7 @@ try {
     'auto',
   );
   await reduced.screenshot({ path: `${output}/mobile-3d.png` });
-  await reduced.locator('.pipeline-caption').tap();
+  await reduced.locator('.pipeline figcaption').tap();
   assert.equal(
     await reduced.locator('.study-stage canvas').count(),
     0,
