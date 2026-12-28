@@ -24,13 +24,15 @@ export default function SelectedWork() {
                 <h4 id={`${item.id}-title`}>{item.title}</h4>
                 <p>{item.result}</p>
                 {item.id === 'badge-guru' && <BadgeStudy />}
-                <details>
-                  <summary>How I did it</summary>
-                  {item.story.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                  <p>Built with {item.stack.join(', ')}.</p>
-                </details>
+                {item.story && (
+                  <details>
+                    <summary>How I did it</summary>
+                    {item.story.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                    <p>Built with {item.stack.join(', ')}.</p>
+                  </details>
+                )}
                 {item.link && (
                   <a className="text-link" href={item.link.href}>
                     {item.link.label}

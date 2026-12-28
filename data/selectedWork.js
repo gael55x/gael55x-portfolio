@@ -2,7 +2,7 @@
 export const selectedWork = [
   {
     company: 'Willed',
-    role: 'Software Engineer, AI & Security Platform',
+    role: 'Senior Software Engineer, AI & Security Platform',
     dates: 'Sep 2025 – Present',
     location: 'Remote, Australia',
     projects: [
@@ -17,6 +17,17 @@ export const selectedWork = [
           'The risk of account takeover is lower, and the controls and evidence are aligned with SOC 2. The platform can stand up to enterprise and compliance scrutiny while delivery keeps its pace.',
         ],
         stack: ['Nuxt.js', 'Node.js', 'PostgreSQL', 'OAuth2/OIDC', 'CI/CD'],
+      },
+      {
+        id: 'willed-soc-2',
+        title: 'SOC 2 Type I',
+        result:
+          'I lead parts of Willed’s SOC 2 Type I program. I also designed agents that help the team triage vulnerabilities and review code.',
+      },
+      {
+        id: 'willed-app',
+        title: 'Version 2 of the app',
+        result: 'I improved the UI and UX for version 2 of Willed’s app.',
         link: { href: 'https://www.willed.com.au/', label: 'willed.com.au' },
       },
     ],
@@ -71,6 +82,7 @@ export const selectedWork = [
           'Releases became safer, and healthcare operators got a product that is compliant, predictable and faster at moving patients through referrals.',
         ],
         stack: ['React/Next.js', 'FastAPI', 'PostgreSQL', 'AWS', 'Docker'],
+        link: { href: 'https://www.referrinhealth.com/', label: 'referrinhealth.com' },
       },
     ],
   },

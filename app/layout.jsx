@@ -11,7 +11,7 @@ const serif = Source_Serif_4({
 });
 const title = 'Gaille Amolong, AI Platform & Security Engineer';
 const description =
-  'I ship production AI and security systems and publish the proof. Software engineer at BitWork Solutions and Willed. I also make open-source developer tools.';
+  'I ship production AI and security systems and publish the proof. Senior software engineer at Willed and lead software engineer at BitWork Solutions. I also make open-source developer tools.';
 
 export const viewport = { themeColor: '#f7f9fa' };
 export const metadata = {

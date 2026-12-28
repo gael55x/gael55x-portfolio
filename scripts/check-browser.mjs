@@ -45,7 +45,7 @@ try {
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('h1').count(), 1);
     assert.equal(await page.locator('.employer > header').count(), 4);
-    assert.equal(await page.locator('.employer article').count(), 5);
+    assert.equal(await page.locator('.employer article').count(), 7);
     assert.equal(
       await page
         .locator('.employer h3')
