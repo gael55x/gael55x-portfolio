@@ -10,7 +10,7 @@ export const openSource = [
     ],
     github: 'https://github.com/iignaite/Codemm',
     website: 'https://codemm.vercel.app/',
-    launchVideo: 'https://www.facebook.com/share/v/17iA4UsfcP/',
+    launchVideo: 'https://youtu.be/DPz6VjsaHfM',
     video: '/assets/codemm/codemm-launch.mp4',
     poster: '/assets/codemm/codemm-launch-poster.jpg',
   },

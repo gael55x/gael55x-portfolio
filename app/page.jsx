@@ -86,7 +86,7 @@ export default function Home() {
         <OpenSourceShowcase />
         <Writing />
         <section id="about" className="section" aria-labelledby="about-title">
-          <h2 id="about-title">Self-taught, from Cebu, and shipping since I was 17.</h2>
+          <h2 id="about-title">Self-taught, from Cebu, and shipping since I was 15.</h2>
           <div className="beside">
             <figure>
               <div className="photo">
