@@ -232,6 +232,7 @@ button {
 }
 .stage > * {
   --width: 38cqw;
+  --shift: calc(var(--width) / 2 - 54cqw);
   --height: var(--view);
 }
 .portrait {
@@ -529,17 +530,6 @@ figure.pipeline {
   font-size: 1.0625rem;
 }
 .pipeline figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-  font-weight: 500;
-}
-.pipeline figcaption p {
-  margin-left: auto;
-  font-weight: 400;
-  color: var(--quiet);
-}
-.pipeline figcaption span[data-dim='true'] {
   color: var(--quiet);
 }
 .study-stage {
@@ -813,9 +803,6 @@ figure.pipeline {
   .case > .art {
     aspect-ratio: 13 / 10;
   }
-  .pipeline figcaption p {
-    margin-left: 0;
-  }
   .not-found {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -828,6 +815,7 @@ figure.pipeline {
   .stage > * {
     --height: clamp(250px, calc(100svh - 316px), 760px);
     --width: 100cqw;
+    --shift: 0px;
   }
   .opening-copy {
     padding-block: 22px 28px;
@@ -934,7 +922,7 @@ figure.pipeline {
     }
     @media (min-height: 32em) {
       .opening {
-        height: 255svh;
+        height: 190svh;
         view-timeline: --opening;
       }
       .stage {
@@ -1010,33 +998,31 @@ figure.pipeline {
 }
 @keyframes tilt {
   0%,
-  6.9% {
+  9.9% {
     --tilted: 0;
   }
-  7%,
+  10%,
   100% {
     --tilted: 1;
   }
 }
 @keyframes take-place {
   0%,
-  28% {
+  32% {
     clip-path: inset(var(--height) calc(100% - var(--width)) calc(100% - var(--height)) 0);
   }
-  52% {
+  58% {
     clip-path: inset(0 calc(100% - var(--width)) calc(100% - var(--height)) 0);
   }
-  90%,
   100% {
     clip-path: inset(0);
   }
 }
 @keyframes centre {
   0%,
-  52% {
-    transform: translateX(calc(var(--width) / 2 - 54cqw));
+  58% {
+    transform: translateX(var(--shift));
   }
-  90%,
   100% {
     transform: none;
   }

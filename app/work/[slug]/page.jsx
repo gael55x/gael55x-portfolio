@@ -19,7 +19,12 @@ export async function generateMetadata({ params }) {
       title: item.name,
       description: item.line,
       alternates: { canonical: `/work/${slug}` },
-      openGraph: { title: item.name, description: item.line, url: `/work/${slug}` },
+      openGraph: {
+        title: item.name,
+        description: item.line,
+        url: `/work/${slug}`,
+        images: '/opengraph-image.png',
+      },
     }
   );
 }

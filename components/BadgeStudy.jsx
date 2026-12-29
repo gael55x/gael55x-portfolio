@@ -4,7 +4,6 @@ import Image from 'next/image';
 import badgePoster from '@/public/assets/badge-study-poster.png';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-const phrases = ['Physical scan.', 'Detected geometry.', 'Production asset.'];
 const messages = {
   loading: 'Loading the badge study.',
   ready: '3D ready. A scan reveals the emblem’s contours and lifts the vector asset.',
@@ -20,7 +19,6 @@ export default function BadgeStudy() {
   const releaseTimer = useRef(null);
   const pointerInside = useRef(false);
   const [phase, setPhase] = useState('idle');
-  const [stage, setStage] = useState(-1);
   const active = phase === 'loading' || phase === 'ready';
 
   const leave = useCallback(() => {
@@ -75,11 +73,7 @@ export default function BadgeStudy() {
     import('@/lib/badgeScene')
       .then(({ createBadgeScene }) => {
         if (cancelled) return;
-        view.current = createBadgeScene(element, {
-          onStage: (next) => {
-            if (!motion.matches) setStage(next);
-          },
-        });
+        view.current = createBadgeScene(element);
         setPhase('ready');
         if (reduced()) view.current.showEnd();
         else view.current.play();
@@ -97,7 +91,6 @@ export default function BadgeStudy() {
       clearTimeout(releaseTimer.current);
       view.current?.dispose();
       view.current = null;
-      setStage(-1);
     };
   }, [active, leave]);
 
@@ -151,14 +144,7 @@ export default function BadgeStudy() {
           {messages[phase] || ''}
         </p>
       </div>
-      <figcaption>
-        {phrases.map((phrase, i) => (
-          <span key={phrase} data-dim={stage >= 0 && stage !== i ? 'true' : undefined}>
-            {phrase}
-          </span>
-        ))}
-        <p>Conceptual illustration, not a production scan.</p>
-      </figcaption>
+      <figcaption>Illustration, not a real scan.</figcaption>
     </figure>
   );
 }

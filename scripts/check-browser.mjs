@@ -295,6 +295,10 @@ try {
         .locator(selector)
         .evaluate((el, [x, y]) => el.contains(document.elementFromPoint(x, y)), [x, y]);
     const headline = [900, 450];
+    const firstWork = await page
+      .locator('.pipeline')
+      .evaluate((el) => (el.getBoundingClientRect().top + scrollY) / innerHeight);
+    assert(firstWork <= 2.5, `The first project starts ${firstWork.toFixed(2)} screens down`);
     await through('.opening', 0);
     await page.locator('.next-frame').evaluate((el) =>
       Promise.all(
@@ -592,6 +596,10 @@ try {
     })
   ).newPage();
   await touch.goto(baseURL);
+  await touch.evaluate(() => scrollTo({ top: innerHeight * 0.4, behavior: 'instant' }));
+  await touch.waitForTimeout(100);
+  const fuji = await touch.locator('.fuji img').boundingBox();
+  assert(fuji.x <= 0 && fuji.x + fuji.width >= 390, 'Fuji covers the whole portrait on phones');
   const touchTrigger = touch.locator('.study-trigger');
   await touchTrigger.scrollIntoViewIfNeeded();
   assert.equal(
@@ -650,6 +658,11 @@ try {
         project.on('pageerror', (error) => errors.push(`${path}: ${error.message}`));
         assert.equal((await project.goto(baseURL + path)).status(), 200, path);
         assert.equal(await project.locator('h1').count(), 1);
+        assert.equal(
+          await project.locator('meta[property="og:image"]').count(),
+          1,
+          `${path} has a share picture`,
+        );
         assert.equal(await project.evaluate(() => document.documentElement.scrollWidth), width);
         assert((await project.locator('.case-links a').count()) > 0 || path.endsWith('badge-guru'));
         const axe = await new AxeBuilder({ page: project })
