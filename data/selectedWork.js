@@ -9,7 +9,7 @@ export const selectedWork = [
       {
         id: 'willed',
         name: 'Willed',
-        line: 'A custom SIEM that watches a platform with 170,000+ users.',
+        line: 'A custom SIEM that watches a platform with 180,000+ users.',
         result:
           'I designed and built a custom SIEM, which gives the team detection across the whole platform. I also led the frontend’s move from Quasar to Nuxt.js, and it now performs about 30% better.',
         story: [
