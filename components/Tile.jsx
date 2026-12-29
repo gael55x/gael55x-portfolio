@@ -4,7 +4,7 @@ import Art from '@/components/Art';
 export default function Tile({ item, children }) {
   return (
     <article className="tile" id={item.id} data-linked={children ? undefined : ''}>
-      {children ?? <Art id={item.id} />}
+      {children ?? <Art id={item.id} name={item.name} />}
       <h3>
         <a href={`/work/${item.id}`}>{item.name}</a>
       </h3>

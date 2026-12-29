@@ -4,84 +4,6 @@ const range = (length) => Array.from({ length }, (_, i) => i);
 const grid = (columns, rows) =>
   range(columns * rows).map((i) => [i % columns, Math.floor(i / columns)]);
 
-function Watch() {
-  return (
-    <svg viewBox="0 0 520 400">
-      {grid(17, 13).map(([x, y]) =>
-        x === 11 && y === 4 ? null : (
-          <circle key={`${x}-${y}`} cx={20 + x * 30} cy={20 + y * 30} r="4" fill="var(--coat)" />
-        ),
-      )}
-      <circle className="art-sun" cx="350" cy="140" r="86" fill="var(--signal)" />
-    </svg>
-  );
-}
-
-function EightBall() {
-  return (
-    <Image
-      className="art-ball"
-      src="/assets/work/8ball.jpg"
-      alt=""
-      width={900}
-      height={900}
-      sizes="(max-width: 800px) 80vw, 420px"
-    />
-  );
-}
-
-function Routes() {
-  const lines = [
-    'M-10 60 H150 L290 200 H530',
-    'M-10 130 H140 L210 200 H530',
-    'M-10 270 H140 L210 200 H530',
-    'M-10 340 H150 L290 200 H530',
-  ];
-  return (
-    <svg viewBox="0 0 520 400" fill="none" strokeWidth="14">
-      {lines.map((d) => (
-        <path key={d} d={d} stroke="#fff" opacity="0.32" />
-      ))}
-      <path className="art-route" d={lines[3]} pathLength="1" stroke="#fff" />
-      {[
-        [70, 60],
-        [70, 130],
-        [70, 270],
-        [70, 340],
-        [390, 200],
-      ].map(([cx, cy], i) => (
-        <circle
-          key={cy}
-          cx={cx}
-          cy={cy}
-          r={i === 4 ? 30 : 15}
-          fill="var(--evergreen)"
-          stroke="#fff"
-          strokeWidth={i === 4 ? 14 : 9}
-        />
-      ))}
-    </svg>
-  );
-}
-
-function Extrude() {
-  const mark = 'M0 118 L78 0 L96 18 L112 2 L128 18 L146 0 L224 118 Z';
-  const stack = range(27).reduce(
-    (above) => (
-      <>
-        <path d={mark} fill="#7d2a17" />
-        <g className="art-layer">{above}</g>
-      </>
-    ),
-    <path d={mark} fill="#fff" />,
-  );
-  return (
-    <svg viewBox="0 0 520 400">
-      <g transform="translate(66 138) scale(1.5)">{stack}</g>
-    </svg>
-  );
-}
-
 function Paving() {
   const block = (x, y, className) => (
     <g key={`${x}-${y}`} transform={`translate(${x * 106 - 3} ${y * 106 - 12})`}>
@@ -94,7 +16,7 @@ function Paving() {
     </g>
   );
   return (
-    <svg viewBox="0 0 520 400" preserveAspectRatio="xMidYMid slice">
+    <svg viewBox="0 0 520 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       {grid(5, 4)
         .filter(([x, y]) => x !== 3 || y !== 1)
         .map(([x, y]) => block(x, y))}
@@ -107,7 +29,7 @@ function Grapes() {
   const rows = [4, 5, 4, 3, 2];
   const fresh = new Set(['1-4', '3-2', '4-1', '4-0']);
   return (
-    <svg viewBox="0 0 520 400">
+    <svg viewBox="0 0 520 400" aria-hidden="true">
       <path d="M260 14 V62" stroke="var(--evergreen)" strokeWidth="9" strokeLinecap="round" />
       {rows.flatMap((count, y) =>
         range(count).map((x) => {
@@ -131,20 +53,23 @@ function Grapes() {
   );
 }
 
-const drawings = {
-  willed: Watch,
-  '8balldesigner': EightBall,
-  referrin: Routes,
-  superfast3d: Extrude,
-  snapline: Paving,
-  grape: Grapes,
-};
+const drawings = { snapline: Paving, grape: Grapes };
 
-export default function Art({ id }) {
+export default function Art({ id, name, sizes = '(max-width: 800px) 100vw, 640px' }) {
   const Drawing = drawings[id];
   return (
-    <div className={`art art-${id}`} aria-hidden="true">
-      <Drawing />
+    <div className={`art art-${id}`}>
+      {Drawing ? (
+        <Drawing />
+      ) : (
+        <Image
+          src={`/assets/work/${id}.jpg`}
+          alt={`The ${name} front page`}
+          width={1920}
+          height={1477}
+          sizes={sizes}
+        />
+      )}
     </div>
   );
 }

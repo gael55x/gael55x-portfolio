@@ -58,7 +58,7 @@ try {
       await page.locator('.employer').filter({ hasText: 'BitWork Solutions' }).innerText(),
       /Aug 2023.*Present[\s\S]*Promoted to lead in May 2025/,
     );
-    assert.match(await page.locator('#superfast3d').innerText(), /\$1,000 USD per month/);
+    assert.match(await page.locator('#superfast3d').innerText(), /\$12,000 USD per year/);
     assert.equal(await page.locator('#superfast3d a').getAttribute('href'), '/work/superfast3d');
     assert.equal(
       await page.locator('#experience .employer').first().count(),
@@ -362,8 +362,8 @@ try {
     };
     const still = ['none', 'matrix(1, 0, 0, 1, 0, 0)'];
     for (const [id, part] of [
-      ['willed', '.art-sun'],
-      ['8balldesigner', '.art-ball'],
+      ['willed', '.art img'],
+      ['8balldesigner', '.art img'],
       ['snapline', '.art-block'],
     ]) {
       const [rising, arrived] = await drawn(id, part, 'transform');
@@ -402,10 +402,6 @@ try {
     );
     assert(near(await train('about', 0.1), await station('About')), 'The train reaches About');
 
-    const clip = page.locator('#about video');
-    assert(await clip.evaluate((el) => el.muted && !el.loop), 'The clip is silent and plays once');
-    await clip.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-    await page.waitForFunction(() => document.querySelector('#about video').currentTime > 0.2);
     await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
     await page.evaluate(() => new Promise(requestAnimationFrame));
     await page.screenshot({ path: `${output}/desktop-contact-motion.png` });
@@ -546,7 +542,7 @@ try {
     '.lake',
     '.lake img',
     '.photo img',
-    '.art-sun',
+    '.art img',
   ])
     assert.equal(
       await reduced
@@ -556,14 +552,6 @@ try {
       'none',
       `Reduced motion keeps ${selector} static`,
     );
-  await reduced
-    .locator('#about video')
-    .evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-  await reduced.waitForTimeout(400);
-  assert(
-    await reduced.locator('#about video').evaluate((el) => el.paused && el.currentTime === 0),
-    'Reduced motion keeps the clip on its first frame',
-  );
   const reducedTrigger = reduced.getByRole('button', {
     name: 'Play the badge study: physical scan, detected geometry, production asset',
   });

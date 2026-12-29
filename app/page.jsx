@@ -2,7 +2,6 @@ import Image from 'next/image';
 import SelectedWork from '@/components/SelectedWork';
 import OpenSourceShowcase from '@/components/OpenSourceShowcase';
 import Writing from '@/components/Writing';
-import Turn from '@/components/Turn';
 import Socials from '@/components/Socials';
 import { email, emailHref, credentials, resumeHref } from '@/data/resume';
 
@@ -89,9 +88,18 @@ export default function Home() {
         <section id="about" className="section" aria-labelledby="about-title">
           <h2 id="about-title">Self-taught, from Cebu, and shipping since I was 17.</h2>
           <div className="beside">
-            <div className="photo">
-              <Turn />
-            </div>
+            <figure>
+              <div className="photo">
+                <Image
+                  src="/assets/speaker/gailleLecturing-web.jpg"
+                  alt="Gaille presenting LSTM architecture to an audience at AI/DATA MiniConf in Cebu"
+                  width={1600}
+                  height={1066}
+                  sizes="(max-width: 800px) 190vw, 960px"
+                />
+              </div>
+              <figcaption className="quiet">AI/DATA MiniConf in Cebu, 2025</figcaption>
+            </figure>
             <div className="about-words">
               <p>
                 I was the youngest engineer hired at BitWork Solutions in the US, and now I lead the
@@ -119,16 +127,6 @@ export default function Home() {
               </ul>
             </div>
           </div>
-          <figure className="talk">
-            <Image
-              src="/assets/speaker/gailleLecturing-web.jpg"
-              alt="Gaille presenting LSTM architecture to an audience at AI/DATA MiniConf in Cebu"
-              width={1600}
-              height={1066}
-              sizes="(max-width: 800px) 100vw, 760px"
-            />
-            <figcaption className="quiet">AI/DATA MiniConf in Cebu, 2025</figcaption>
-          </figure>
         </section>
         <section id="contact" className="contact" aria-labelledby="contact-title">
           <Image

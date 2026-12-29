@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
   );
 }
 
-function Picture({ id }) {
+function Picture({ id, name }) {
   if (id === featured.id) return <BadgeStudy />;
   if (id === film.id)
     return (
@@ -35,7 +35,7 @@ function Picture({ id }) {
         href={launch.launchVideo}
       />
     );
-  return <Art id={id} />;
+  return <Art id={id} name={name} sizes="(max-width: 1440px) 100vw, 1280px" />;
 }
 
 export default async function Case({ params }) {
@@ -52,7 +52,7 @@ export default async function Case({ params }) {
         <h1>{item.name}</h1>
         <p>{item.line}</p>
       </header>
-      <Picture id={slug} />
+      <Picture id={slug} name={item.name} />
       <div className="case-words">
         {item.context && <p className="quiet">{item.context}</p>}
         <div>

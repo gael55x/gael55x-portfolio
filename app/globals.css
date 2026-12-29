@@ -7,7 +7,6 @@
   --evergreen: #315c48;
   --line: #c3cdd1;
   --signal: #c8352b;
-  --maple: #c4532d;
   --paving: #f0b42c;
   --grape: #4b2e57;
   --text: var(--coat);
@@ -345,8 +344,7 @@ h2 {
   border-radius: 4px;
 }
 .art {
-  display: grid;
-  place-items: center;
+  position: relative;
   aspect-ratio: 13 / 10;
   overflow: clip;
 }
@@ -357,19 +355,15 @@ h2 {
 }
 .art-willed {
   view-transition-name: art-willed;
-  background: #d9e0e2;
 }
 .art-8balldesigner {
   view-transition-name: art-8balldesigner;
-  background: #14161c;
 }
 .art-referrin {
   view-transition-name: art-referrin;
-  background: var(--evergreen);
 }
 .art-superfast3d {
   view-transition-name: art-superfast3d;
-  background: var(--maple);
 }
 .art-snapline {
   view-transition-name: art-snapline;
@@ -379,11 +373,19 @@ h2 {
   view-transition-name: art-grape;
   background: #e5dfe9;
 }
-.art-ball {
-  width: 70%;
+.art img {
+  transform-origin: 50% 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
 }
-.art-layer {
-  transform: translate(1.7px, -1.7px);
+.art:has(img)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(37 38 41 / 14%);
+  border-radius: inherit;
 }
 
 /* A photograph beside words. */
@@ -479,19 +481,10 @@ a.archive-title:hover {
   display: inline-block;
   padding-block: 4px;
 }
-@media (min-width: 801px) {
-  .talk {
-    margin-left: calc((100% - var(--beside)) * 5 / 12 + var(--beside));
-  }
+#about .photo img {
+  object-position: 72% 50%;
 }
-.talk {
-  margin-top: clamp(64px, 7vw, 112px);
-}
-.talk img {
-  width: 100%;
-  border-radius: 4px;
-}
-.talk figcaption {
+.beside figcaption {
   margin-top: 12px;
   font-size: 1.0625rem;
 }
@@ -695,8 +688,8 @@ figure.pipeline {
 .case > .art {
   aspect-ratio: 2 / 1;
 }
-.case > .art .art-ball {
-  width: min(70%, 520px);
+.case > .art:has(img) {
+  aspect-ratio: 16 / 10;
 }
 .case-words {
   display: grid;
@@ -917,27 +910,13 @@ figure.pipeline {
     .art {
       view-timeline: --art;
     }
-    .art :is(.art-sun, .art-ball, .art-route, .art-layer, .art-block, .art-seen) {
+    .art :is(.art-block, .art-seen) {
       animation: linear both;
       animation-timeline: --art;
       animation-range: entry 60% cover 52%;
     }
     .case > .art {
       view-timeline: none;
-    }
-    .art .art-sun {
-      animation-name: notice;
-      transform-origin: 350px 140px;
-    }
-    .art .art-ball {
-      animation-name: roll-in;
-    }
-    .art .art-route {
-      stroke-dasharray: 1;
-      animation-name: ride;
-    }
-    .art .art-layer {
-      animation-name: flat;
     }
     .art .art-block {
       animation-name: astray;
@@ -947,6 +926,7 @@ figure.pipeline {
       animation-name: unseen;
     }
     .lake img,
+    .tiles .art img,
     .photo img {
       animation: settle linear both;
       animation-timeline: view();
@@ -1012,26 +992,6 @@ figure.pipeline {
 ::view-transition-group(*) {
   animation-duration: 450ms;
   animation-timing-function: var(--ease);
-}
-@keyframes notice {
-  from {
-    transform: scale(0.05);
-  }
-}
-@keyframes roll-in {
-  from {
-    transform: translateX(-60%) rotate(-140deg);
-  }
-}
-@keyframes ride {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-@keyframes flat {
-  from {
-    transform: none;
-  }
 }
 @keyframes astray {
   0%,

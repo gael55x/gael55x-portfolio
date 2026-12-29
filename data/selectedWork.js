@@ -97,9 +97,9 @@ export const selectedWork = [
       {
         id: 'superfast3d',
         name: 'Superfast3D',
-        line: 'Turns a flat logo into 3D, and saved the client $1,000 USD per month.',
+        line: 'Turns a flat logo into 3D, and saved the client $12,000 USD per year.',
         result:
-          'I led a project that turns a flat logo into a finished 3D render, and saved the client $1,000 USD per month in compute costs.',
+          'I led a project that turns a flat logo into a finished 3D render, and saved the client $12,000 USD per year in compute costs.',
         story: [
           'The renders run on Blender scripts. I directed the move toward previews in the browser and a standard Next.js rendering flow, and kept Blender for premium exports.',
         ],

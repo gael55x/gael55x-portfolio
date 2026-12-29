@@ -47,12 +47,13 @@ the authority for dynamically loaded scene behavior.
 The page follows one trip to Mount Fuji, from morning to dusk, and leads with pictures. The
 photographs in `public/assets/japan` are never retouched or tinted. The opening portrait stands at
 a railway crossing, so the navigation is a train line: `components/Header.jsx` moves a small train
-between sections as the page scrolls. The clip in About plays once, without an audio track.
+between sections as the page scrolls.
 
 Each project has one picture and one sentence on the home page, and its own page at `/work/<id>`.
-`components/Art.jsx` draws the pictures, and each one acts out what the project does as it scrolls
-into view: one dot found in a crowd, a paving block set straight, grapes already seen fading out.
-The 8-ball is the product image from 8balldesigner.com. Links to projects are plain page loads, so
+Products with a public site show its front page, captured on 29 December 2026 into
+`public/assets/work`. Tools without one are drawn in `components/Art.jsx`, and each drawing acts out
+what the tool does as it scrolls into view: a paving block set straight, grapes already seen fading
+out. Links to projects are plain page loads, so
 the browser can carry a picture from one page into the next. All text uses Source Serif 4 with
 optical sizes, self-hosted at build time through `next/font`.
 
