@@ -3,6 +3,7 @@ export const openSource = [
   {
     id: 'codemm',
     name: 'Codemm',
+    line: 'Turns what you want to learn into lessons and exercises.',
     description: [
       'An open-source app for self-learners. Your own coding agent turns what you want to learn into a roadmap, personalized lessons and coding exercises, with hints when you get stuck.',
       'Every exercise is checked against its tests, and your code is graded in an offline Docker sandbox. It’s written in TypeScript and works with coding agents over MCP.',
@@ -16,6 +17,7 @@ export const openSource = [
   {
     id: 'snapline',
     name: 'Snapline',
+    line: 'Stops a coding agent when its UI drifts from your design system.',
     description: [
       'Keeps AI-generated interfaces on your design system. It scans TSX with the TypeScript compiler, no LLM involved, and stops a coding agent mid-task with the exact repair to make.',
       'It runs in Claude Code’s lifecycle hooks, so the agent can’t finish until severe drift is fixed. In my July 2026 experiment, 0 of 30 runs drifted.',
@@ -29,6 +31,7 @@ export const openSource = [
   {
     id: 'grape',
     name: 'Grape',
+    line: 'Sends a coding agent only what it hasn’t already seen.',
     description: [
       'Coding agents keep rereading the same repo. Grape tracks what an agent has already seen in a session and sends only what is new, changed, pinned or stale.',
       'It compiles that context from the repository, and works over MCP or the command line. In my June 2026 tests, the second turn needed 31–52% less context.',

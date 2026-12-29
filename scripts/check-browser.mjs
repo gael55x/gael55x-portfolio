@@ -44,11 +44,11 @@ try {
     await page.goto(baseURL, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('h1').count(), 1);
-    assert.equal(await page.locator('.employer > header').count(), 4);
-    assert.equal(await page.locator('.employer article').count(), 7);
+    assert.equal(await page.locator('.employer').count(), 4);
+    assert.equal(await page.locator('.tile').count(), 8);
     assert.equal(
       await page
-        .locator('.employer h3')
+        .locator('.employer strong')
         .allTextContents()
         .then((names) => names.filter((name) => name === 'BitWork Solutions').length),
       1,
@@ -59,12 +59,9 @@ try {
       /Aug 2023.*Present[\s\S]*Promoted to lead in May 2025/,
     );
     assert.match(await page.locator('#superfast3d').innerText(), /\$1,000 USD per month/);
+    assert.equal(await page.locator('#superfast3d a').getAttribute('href'), '/work/superfast3d');
     assert.equal(
-      await page.locator('#superfast3d a').getAttribute('href'),
-      'https://www.superfast3d.com/',
-    );
-    assert.equal(
-      await page.locator('#experience #work').count(),
+      await page.locator('#experience .employer').first().count(),
       1,
       'Existing experience bookmarks still reach employment history',
     );
@@ -219,39 +216,15 @@ try {
         CSS.supports('selector(details::details-content)'),
     )
   ) {
-    const details = page.locator('.employer details').first();
-    const closedHeight = await details.evaluate((element) => element.offsetHeight);
+    const archive = page.locator('.archive');
+    const closedHeight = await archive.evaluate((element) => element.offsetHeight);
     assert.equal(
-      await details.evaluate((el) =>
+      await archive.evaluate((el) =>
         getComputedStyle(el, '::details-content').transitionDuration.split(',')[0].trim(),
       ),
       '0.4s',
       'Normal motion enables the disclosure transition',
     );
-    await details.locator('summary').click();
-    // Chrome does not expose ::details-content transitions through getAnimations().
-    await page.waitForFunction(() => {
-      const el = document.querySelector('.employer details');
-      return (
-        el.querySelector('p:last-child').getBoundingClientRect().bottom <=
-        el.getBoundingClientRect().bottom
-      );
-    });
-    assert(
-      (await details.evaluate((element) => element.offsetHeight)) > closedHeight,
-      'Disclosure content expands fully',
-    );
-    await page.screenshot({ path: `${output}/desktop-details-open.png` });
-    await details.locator('summary').click();
-    await page.waitForFunction(
-      (height) => Math.abs(document.querySelector('.employer details').offsetHeight - height) < 1,
-      closedHeight,
-    );
-    assert(
-      Math.abs((await details.evaluate((element) => element.offsetHeight)) - closedHeight) < 1,
-      'Disclosure closes without leftover space',
-    );
-    const archive = page.locator('.archive');
     await archive.locator('summary').focus();
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => {
@@ -278,6 +251,10 @@ try {
       .evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.screenshot({ path: `${output}/desktop-archive-focus.png` });
     await archive.locator('summary').press('Enter');
+    await page.waitForFunction(
+      (height) => Math.abs(document.querySelector('.archive').offsetHeight - height) < 1,
+      closedHeight,
+    );
   }
   if (await page.evaluate(() => CSS.supports('animation-timeline: scroll()'))) {
     const studyTop = await page
@@ -309,7 +286,10 @@ try {
       );
     };
     const style = (selector, property) =>
-      page.locator(selector).evaluate((el, property) => getComputedStyle(el)[property], property);
+      page
+        .locator(selector)
+        .first()
+        .evaluate((el, property) => getComputedStyle(el)[property], property);
     const shows = (selector, [x, y]) =>
       page
         .locator(selector)
@@ -336,7 +316,7 @@ try {
     assert((await tilt) >= 0.5, 'One portrait eases into the other');
     assert.equal(await style('.next-frame', 'opacity'), '1', 'Scrolling on tilts the head');
     const face = await page.locator('.portrait').boundingBox();
-    assert(face.y >= 52 && face.y + face.height <= 900, 'The head tilts while fully in view');
+    assert(face.y >= 60 && face.y + face.height <= 900, 'The head tilts while fully in view');
     const centre = [face.x + face.width / 2, face.y + face.height / 2];
     assert(await shows('.portrait', centre), 'Fuji waits for the tilt');
     await through('.opening', 0.53);
@@ -363,16 +343,69 @@ try {
     await page.locator('.lake').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
     await page.evaluate(() => new Promise(requestAnimationFrame));
     assert(await shows('.lake', [10, 700]), 'The lake opens to the edges');
-    for (const id of ['work', 'open-source', 'writing', 'about']) {
-      await page
-        .locator(`#${id}`)
-        .evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-      assert.equal(
-        Math.round((await page.locator(`#${id} .side`).boundingBox()).y),
-        52,
-        `The ${id} photograph holds still beside its words`,
+    const settle = () =>
+      page.evaluate(
+        () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
       );
+    // Where a tile's drawing is while the tile rises, and once it has arrived.
+    const drawn = async (id, part, property) => {
+      const states = [];
+      for (const share of [0.85, 0.05]) {
+        await page.locator(`[id="${id}"]`).evaluate((el, share) => {
+          const { top } = el.getBoundingClientRect();
+          scrollTo({ top: top + scrollY - innerHeight * share, behavior: 'instant' });
+        }, share);
+        await settle();
+        states.push(await style(`[id="${id}"] ${part}`, property));
+      }
+      return states;
+    };
+    const still = ['none', 'matrix(1, 0, 0, 1, 0, 0)'];
+    for (const [id, part] of [
+      ['willed', '.art-sun'],
+      ['8balldesigner', '.art-ball'],
+      ['snapline', '.art-block'],
+    ]) {
+      const [rising, arrived] = await drawn(id, part, 'transform');
+      assert(!still.includes(rising), `The ${id} picture starts unfinished`);
+      assert(still.includes(arrived), `The ${id} picture finishes as you scroll`);
     }
+    const [unseen, seen] = await drawn('grape', '.art-seen', 'opacity');
+    assert(Number(unseen) > 0.5 && Number(seen) < 0.2, 'Grapes the agent has seen fade out');
+
+    const train = async (section, share) => {
+      await page.locator(`#${section}`).evaluate((el, share) => {
+        const { top, height } = el.getBoundingClientRect();
+        scrollTo({ top: top + scrollY - 60 + height * share, behavior: 'instant' });
+      }, share);
+      await settle();
+      const { x, width } = await page.locator('.train').boundingBox();
+      return x + width / 2;
+    };
+    const station = async (name) => {
+      const { x, width } = await page
+        .locator('.site-header a')
+        .filter({ hasText: name })
+        .boundingBox();
+      return x + width / 2;
+    };
+    const near = (a, b) => Math.abs(a - b) < 2;
+    assert(near(await train('work', 0.3), await station('Work')), 'The train waits at Work');
+    assert.equal(
+      await page.locator('.site-header [aria-current]').allTextContents().then(String),
+      'Work',
+    );
+    const between = await train('open-source', -0.12);
+    assert(
+      between > (await station('Work')) + 5 && between < (await station('Open source')) - 5,
+      'The train travels between stations',
+    );
+    assert(near(await train('about', 0.1), await station('About')), 'The train reaches About');
+
+    const clip = page.locator('#about video');
+    assert(await clip.evaluate((el) => el.muted && !el.loop), 'The clip is silent and plays once');
+    await clip.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForFunction(() => document.querySelector('#about video').currentTime > 0.2);
     await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
     await page.evaluate(() => new Promise(requestAnimationFrame));
     await page.screenshot({ path: `${output}/desktop-contact-motion.png` });
@@ -493,7 +526,7 @@ try {
   await reduced.goto(baseURL);
   assert.equal(
     await reduced
-      .locator('.employer article')
+      .locator('.tile')
       .first()
       .evaluate((el) => getComputedStyle(el).animationName),
     'none',
@@ -501,13 +534,20 @@ try {
   );
   assert.equal(
     await reduced
-      .locator('.employer details')
-      .first()
+      .locator('.archive')
       .evaluate((el) => getComputedStyle(el, '::details-content').transitionDuration),
     '0s',
     'Reduced motion disables disclosure transitions',
   );
-  for (const selector of ['.site-header', '.portrait', '.fuji', '.lake', '.lake img', '.side img'])
+  for (const selector of [
+    '.site-header',
+    '.portrait',
+    '.fuji',
+    '.lake',
+    '.lake img',
+    '.photo img',
+    '.art-sun',
+  ])
     assert.equal(
       await reduced
         .locator(selector)
@@ -516,6 +556,14 @@ try {
       'none',
       `Reduced motion keeps ${selector} static`,
     );
+  await reduced
+    .locator('#about video')
+    .evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await reduced.waitForTimeout(400);
+  assert(
+    await reduced.locator('#about video').evaluate((el) => el.paused && el.currentTime === 0),
+    'Reduced motion keeps the clip on its first frame',
+  );
   const reducedTrigger = reduced.getByRole('button', {
     name: 'Play the badge study: physical scan, detected geometry, production asset',
   });
@@ -596,6 +644,57 @@ try {
   );
   await zoom.screenshot({ path: `${output}/mobile-text-200.png` });
   await zoom.close();
+
+  const reader = await (
+    await browser.newContext({ viewport: { width: 1280, height: 900 } })
+  ).newPage();
+  reader.on('pageerror', (error) => errors.push(`project page: ${error.message}`));
+  await reader.goto(baseURL);
+  const paths = await reader
+    .locator('.tile h3 a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  await Promise.all(
+    paths.flatMap((path) =>
+      [1280, 390].map(async (width) => {
+        const project = await (
+          await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' })
+        ).newPage();
+        project.on('pageerror', (error) => errors.push(`${path}: ${error.message}`));
+        assert.equal((await project.goto(baseURL + path)).status(), 200, path);
+        assert.equal(await project.locator('h1').count(), 1);
+        assert.equal(await project.evaluate(() => document.documentElement.scrollWidth), width);
+        assert((await project.locator('.case-links a').count()) > 0 || path.endsWith('badge-guru'));
+        const axe = await new AxeBuilder({ page: project })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+          .analyze();
+        assert.deepEqual(
+          axe.violations.map((v) => v.id),
+          [],
+          `${path}: accessibility violations`,
+        );
+        await project.context().close();
+      }),
+    ),
+  );
+  if (await reader.evaluate(() => 'onpagereveal' in window)) {
+    await reader.addInitScript(() => {
+      addEventListener('pagereveal', (event) => {
+        window.carried = Boolean(event.viewTransition);
+      });
+    });
+    await reader.locator('#willed a').click();
+    await reader.waitForURL('**/work/willed');
+    await reader.waitForFunction(() => window.carried !== undefined);
+    assert(await reader.evaluate(() => window.carried), 'The picture carries into its page');
+    assert.equal(
+      await reader
+        .locator('.case > .art')
+        .evaluate((el) => getComputedStyle(el).viewTransitionName),
+      'art-willed',
+    );
+  }
+  assert.equal((await reader.request.get(`${baseURL}/work/not-a-project`)).status(), 404);
+  await reader.close();
 
   const noWebGL = await (await browser.newContext()).newPage();
   await noWebGL.addInitScript(() => {

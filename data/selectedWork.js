@@ -8,7 +8,8 @@ export const selectedWork = [
     projects: [
       {
         id: 'willed',
-        title: 'Security monitoring for a platform with 170,000+ users',
+        name: 'Willed',
+        line: 'A custom SIEM that watches a platform with 170,000+ users.',
         result:
           'I designed and built a custom SIEM, which gives the team detection across the whole platform. I also led the frontend’s move from Quasar to Nuxt.js, and it now performs about 30% better.',
         story: [
@@ -17,18 +18,16 @@ export const selectedWork = [
           'The risk of account takeover is lower, and the controls and evidence are aligned with SOC 2. The platform can stand up to enterprise and compliance scrutiny while delivery keeps its pace.',
         ],
         stack: ['Nuxt.js', 'Node.js', 'PostgreSQL', 'OAuth2/OIDC', 'CI/CD'],
+        link: { href: 'https://www.willed.com.au/', label: 'willed.com.au' },
       },
       {
         id: 'willed-soc-2',
-        title: 'SOC 2 Type I',
         result:
           'I lead parts of Willed’s SOC 2 Type I program. I also designed agents that help the team triage vulnerabilities and review code.',
       },
       {
         id: 'willed-app',
-        title: 'Version 2 of the app',
         result: 'I improved the UI and UX for version 2 of Willed’s app.',
-        link: { href: 'https://www.willed.com.au/', label: 'willed.com.au' },
       },
     ],
   },
@@ -41,7 +40,8 @@ export const selectedWork = [
     projects: [
       {
         id: 'badge-guru',
-        title: 'Badge Guru',
+        name: 'Badge Guru',
+        line: 'From a badge scan to production art in 30 seconds, down from 10 minutes.',
         result:
           'Getting a badge design ready for production took about 10 minutes of hand work. The computer vision pipeline I built does it in 30 seconds.',
         story: [
@@ -53,7 +53,8 @@ export const selectedWork = [
       },
       {
         id: '8balldesigner',
-        title: '8BallDesigner',
+        name: '8BallDesigner',
+        line: 'Checkout, shipping and sign-in for a store with thousands of customers.',
         result:
           'An online store with thousands of customers. I lead the small team behind its checkout, shipping, sign-in and releases.',
         story: [
@@ -73,7 +74,8 @@ export const selectedWork = [
     projects: [
       {
         id: 'referrin',
-        title: 'Healthcare referrals',
+        name: 'Referrin Health',
+        line: 'Took major parts of a referral platform from development to controlled beta.',
         result:
           'I owned major parts of the platform as it went from development into a controlled beta, across a network of 5,000+ providers and case managers.',
         story: [
@@ -94,7 +96,8 @@ export const selectedWork = [
     projects: [
       {
         id: 'superfast3d',
-        title: 'Flat logos into 3D',
+        name: 'Superfast3D',
+        line: 'Turns a flat logo into 3D, and saved the client $1,000 USD per month.',
         result:
           'I led a project that turns a flat logo into a finished 3D render, and saved the client $1,000 USD per month in compute costs.',
         story: [

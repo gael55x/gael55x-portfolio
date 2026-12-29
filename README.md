@@ -44,20 +44,21 @@ the authority for dynamically loaded scene behavior.
 
 ## Design and content
 
-The page follows one trip to Mount Fuji, from morning to dusk. The photographs in
-`public/assets/japan` are never retouched, tinted or framed. Every section has the same layout: a
-photograph on the left that holds still, and words on the right that start on one shared edge.
-On phones the photograph sits above the words. Mount Fuji, the lake and the last storefront fill
-the screen in between. The recommendation and the contact details sit in the sky of their
-photographs, which grow with the text so words never reach the horizon. The palette comes from the
-photographs: snow, coat charcoal, asphalt and evergreen. All text uses Source Serif 4 with optical
-sizes, self-hosted at build time through `next/font`.
+The page follows one trip to Mount Fuji, from morning to dusk, and leads with pictures. The
+photographs in `public/assets/japan` are never retouched or tinted. The opening portrait stands at
+a railway crossing, so the navigation is a train line: `components/Header.jsx` moves a small train
+between sections as the page scrolls. The clip in About plays once, without an audio track.
 
-Copy is first person and plain. Numbers appear in sentences, and there are no statistic tiles,
-divider lines or technology tags. Longer project explanations use native disclosures. Current jobs
-come before past ones, followed by public tools, smaller projects, writing and About. Employment
-dates, locations and progression are grouped with the projects in `data/selectedWork.js`; each
-employer appears once. The existing `#experience` bookmark leads to this combined history.
+Each project has one picture and one sentence on the home page, and its own page at `/work/<id>`.
+`components/Art.jsx` draws the pictures, and each one acts out what the project does as it scrolls
+into view: one dot found in a crowd, a paving block set straight, grapes already seen fading out.
+The 8-ball is the product image from 8balldesigner.com. Links to projects are plain page loads, so
+the browser can carry a picture from one page into the next. All text uses Source Serif 4 with
+optical sizes, self-hosted at build time through `next/font`.
+
+Copy is first person and plain, with no statistic tiles or technology tags. Employment and project
+text live in `data/selectedWork.js`, public tools in `data/projects.js`, and `data/cases.js` joins
+them for the tiles and project pages. The `#experience` bookmark leads to the employment list.
 
 Essential content is server rendered.
 Vercel Analytics is included only in Vercel builds. Responsive images are optimized

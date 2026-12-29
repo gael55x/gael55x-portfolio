@@ -1,48 +1,51 @@
-import Section from '@/components/Section';
+import Image from 'next/image';
 import BadgeStudy from '@/components/BadgeStudy';
+import Tile from '@/components/Tile';
+import { featured, products } from '@/data/cases';
 import { selectedWork } from '@/data/selectedWork';
 
 export default function SelectedWork() {
   return (
-    <div id="experience">
-      <Section
-        id="work"
-        title="Work"
-        photo={{ src: '/assets/japan/maple.jpg', alt: 'Gaille standing beneath a red maple' }}
-      >
-        {selectedWork.map((employer) => (
-          <div className="employer" key={employer.company}>
-            <header>
-              <h3>{employer.company}</h3>
-              <p>{employer.role}</p>
-              <p>
-                {employer.dates}. {employer.location}. {employer.note}
-              </p>
-            </header>
-            {employer.projects.map((item) => (
-              <article key={item.id} id={item.id} aria-labelledby={`${item.id}-title`}>
-                <h4 id={`${item.id}-title`}>{item.title}</h4>
-                <p>{item.result}</p>
-                {item.id === 'badge-guru' && <BadgeStudy />}
-                {item.story && (
-                  <details>
-                    <summary>How I did it</summary>
-                    {item.story.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                    <p>Built with {item.stack.join(', ')}.</p>
-                  </details>
-                )}
-                {item.link && (
-                  <a className="text-link" href={item.link.href}>
-                    {item.link.label}
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
+    <section id="work" className="section" aria-labelledby="work-title">
+      <h2 id="work-title">Products I’ve built and kept running.</h2>
+      <div className="tiles">
+        <Tile item={featured}>
+          <BadgeStudy />
+        </Tile>
+        {products.map((item) => (
+          <Tile item={item} key={item.id} />
         ))}
-      </Section>
-    </div>
+      </div>
+      <div id="experience" className="beside">
+        <div className="photo">
+          <Image
+            src="/assets/japan/maple.jpg"
+            alt="Gaille standing beneath a red maple"
+            width={720}
+            height={1280}
+            sizes="(max-width: 800px) 100vw, 460px"
+          />
+        </div>
+        <div>
+          <h3>Where I’ve worked</h3>
+          <ul className="rows">
+            {selectedWork.map((employer) => (
+              <li className="employer" key={employer.company}>
+                <strong>{employer.company}</strong>
+                <span className="quiet">{employer.dates}</span>
+                <p>
+                  {employer.role}. {employer.location}. {employer.note}
+                </p>
+                {employer.projects
+                  .filter((project) => !project.line)
+                  .map((project) => (
+                    <p key={project.id}>{project.result}</p>
+                  ))}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
   );
 }

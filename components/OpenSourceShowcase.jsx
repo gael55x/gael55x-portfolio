@@ -1,71 +1,32 @@
-import Section from '@/components/Section';
+import Tile from '@/components/Tile';
 import ToolVideo from '@/components/ToolVideo';
+import { film, libraries } from '@/data/cases';
 import { openSource, projects } from '@/data/projects';
+
+const launch = openSource.find((tool) => tool.id === film.id);
 
 export default function OpenSourceShowcase() {
   return (
-    <Section
-      id="open-source"
-      title="Open source"
-      photo={{
-        src: '/assets/japan/storefront.jpg',
-        alt: 'Gaille outside a Lawson store at dusk, with Mount Fuji rising over its roof',
-      }}
-    >
-      {openSource.map((repo) => (
-        <article className="tool" key={repo.id} aria-labelledby={`${repo.id}-title`}>
-          {repo.video && (
-            <ToolVideo
-              name={repo.name}
-              src={repo.video}
-              poster={repo.poster}
-              href={repo.launchVideo}
-            />
-          )}
-          <div>
-            <h3 id={`${repo.id}-title`}>{repo.name}</h3>
-            {repo.description.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            {repo.benchmark && (
-              <details>
-                <summary>How I measured it</summary>
-                <p>{repo.benchmark}</p>
-              </details>
-            )}
-            <div className="tool-links">
-              <a href={repo.github} aria-label={`${repo.name} source on GitHub`}>
-                Source
-              </a>
-              {repo.website && (
-                <a href={repo.website} aria-label={`${repo.name} website`}>
-                  Website
-                </a>
-              )}
-              {repo.launchVideo && (
-                <a href={repo.launchVideo} aria-label={`${repo.name} launch video on Facebook`}>
-                  Launch video
-                </a>
-              )}
-              {repo.evidence && (
-                <a href={repo.evidence} aria-label={`${repo.name} benchmark methodology`}>
-                  Benchmark
-                </a>
-              )}
-              {repo.npm && (
-                <a href={repo.npm} aria-label={`${repo.name} package on npm`}>
-                  npm
-                </a>
-              )}
-            </div>
-          </div>
-        </article>
-      ))}
+    <section id="open-source" className="section" aria-labelledby="open-source-title">
+      <h2 id="open-source-title">Open-source tools for learning and for coding agents.</h2>
+      <div className="tiles">
+        <Tile item={film}>
+          <ToolVideo
+            name={launch.name}
+            src={launch.video}
+            poster={launch.poster}
+            href={launch.launchVideo}
+          />
+        </Tile>
+        {libraries.map((item) => (
+          <Tile item={item} key={item.id} />
+        ))}
+      </div>
       <details id="projects" className="archive">
         <summary>Six smaller projects</summary>
-        <ul>
+        <ul className="rows">
           {projects.map((project) => {
-            const Title = project.href ? 'a' : 'span';
+            const Title = project.href ? 'a' : 'strong';
             return (
               <li key={project.name}>
                 <Title className="archive-title" href={project.href}>
@@ -77,6 +38,6 @@ export default function OpenSourceShowcase() {
           })}
         </ul>
       </details>
-    </Section>
+    </section>
   );
 }

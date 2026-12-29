@@ -1,8 +1,8 @@
 import Image from 'next/image';
-import Section from '@/components/Section';
 import SelectedWork from '@/components/SelectedWork';
 import OpenSourceShowcase from '@/components/OpenSourceShowcase';
 import Writing from '@/components/Writing';
+import Turn from '@/components/Turn';
 import Socials from '@/components/Socials';
 import { email, emailHref, credentials, resumeHref } from '@/data/resume';
 
@@ -86,42 +86,50 @@ export default function Home() {
         </figure>
         <OpenSourceShowcase />
         <Writing />
-        <Section
-          id="about"
-          title="About"
-          photo={{
-            src: '/assets/speaker/gailleLecturing-web.jpg',
-            alt: 'Gaille presenting LSTM architecture to an audience at AI/DATA MiniConf in Cebu',
-          }}
-        >
-          <p>
-            I’m a self-taught engineer from Cebu, and I’ve been shipping production software since I
-            was 17. I was the youngest engineer hired at BitWork Solutions in the US, and now I lead
-            the team there.
-          </p>
-          <p>
-            I care about systems that hold up under scrutiny, like SIEM pipelines, sandboxed code
-            execution and agent tooling with published benchmarks. When something breaks along the
-            way, I write about it.
-          </p>
-          <p>
-            I’ve published{' '}
-            <a href="https://www.npmjs.com/package/grape-context">two npm packages</a>, and my{' '}
-            <a href="https://github.com/gael55x">GitHub</a> shows 7,300+ contributions from the last
-            year.
-          </p>
-          <ul className="credentials">
-            {credentials.map((item) => (
-              <li key={item.label}>
-                <a href={item.href} target="_blank" rel="noopener noreferrer">
-                  {item.label}
-                </a>
-                <span>{item.detail}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="quiet">The photo is from AI/DATA MiniConf in Cebu, 2025.</p>
-        </Section>
+        <section id="about" className="section" aria-labelledby="about-title">
+          <h2 id="about-title">Self-taught, from Cebu, and shipping since I was 17.</h2>
+          <div className="beside">
+            <div className="photo">
+              <Turn />
+            </div>
+            <div className="about-words">
+              <p>
+                I was the youngest engineer hired at BitWork Solutions in the US, and now I lead the
+                team there.
+              </p>
+              <p>
+                I care about systems that hold up under scrutiny, like SIEM pipelines, sandboxed
+                code execution and agent tooling with published benchmarks.
+              </p>
+              <p>
+                I’ve published{' '}
+                <a href="https://www.npmjs.com/package/grape-context">two npm packages</a>, and my{' '}
+                <a href="https://github.com/gael55x">GitHub</a> shows 7,300+ contributions from the
+                last year.
+              </p>
+              <ul className="rows credentials">
+                {credentials.map((item) => (
+                  <li key={item.label}>
+                    <a href={item.href} target="_blank" rel="noopener noreferrer">
+                      {item.label}
+                    </a>
+                    <p className="quiet">{item.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <figure className="talk">
+            <Image
+              src="/assets/speaker/gailleLecturing-web.jpg"
+              alt="Gaille presenting LSTM architecture to an audience at AI/DATA MiniConf in Cebu"
+              width={1600}
+              height={1066}
+              sizes="(max-width: 800px) 100vw, 760px"
+            />
+            <figcaption className="quiet">AI/DATA MiniConf in Cebu, 2025</figcaption>
+          </figure>
+        </section>
         <section id="contact" className="contact" aria-labelledby="contact-title">
           <Image
             src="/assets/japan/lawson.jpg"
